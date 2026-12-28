@@ -78,8 +78,8 @@ const projectUrl = (title: string) =>
 // Everything /projects lists: the described projects and the small apps.
 const projectCount = allProjects.length + earlierApps.length;
 
-// The repositories named under the cards. The rest are on /projects.
-const ownRepos = openSource.slice(0, 3);
+// My own repositories that get a card on the home page. The rest are on /projects.
+const ownRepos = openSource.slice(0, 4);
 
 // The one contribution that was more than a fix gets its own line.
 const [riverpod] = contributions;
@@ -300,15 +300,6 @@ export default async function Home() {
               {i < all.length - 1 ? ' and ' : '. '}
             </span>
           ))}
-          Open source:{' '}
-          {ownRepos.map((project, i, all) => (
-            <span key={project.title}>
-              <A href={project.url} project={project.title}>
-                {project.title}
-              </A>
-              {i < all.length - 2 ? ', ' : i === all.length - 2 ? ' and ' : '. '}
-            </span>
-          ))}
           <Link
             href="/projects"
             className="whitespace-nowrap text-neutral-800 transition-colors hover:text-neutral-950 dark:text-neutral-200 dark:hover:text-white"
@@ -321,8 +312,24 @@ export default async function Home() {
       <Section
         title="Open Source"
         index={4}
-        action={`${mergedTotal} merged pull requests`}
+        action={
+          <Link
+            href="/projects#open-source"
+            className="transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
+          >
+            All {openSource.length} →
+          </Link>
+        }
       >
+        <div className="grid gap-3 sm:grid-cols-2">
+          {ownRepos.map((project) => (
+            <ProjectCard key={project.title} project={project} />
+          ))}
+        </div>
+
+        <p className="mb-4 mt-9 text-sm text-neutral-500 dark:text-neutral-400">
+          {mergedTotal} pull requests merged into other projects
+        </p>
         <div className="space-y-4">
           <div className="flex items-baseline justify-between gap-6">
             <p>

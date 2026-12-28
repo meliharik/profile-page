@@ -14,6 +14,8 @@ export interface Project {
   description: string;
   /** Where the title links to. */
   url: string;
+  /** What to call that link when "Website" is not right, as in "Live gallery". */
+  urlLabel?: string;
   /** Year of the first release. */
   year: number;
   /** "iOS", "iOS, Android, web", "macOS"... */
@@ -25,11 +27,23 @@ export interface Project {
   badge?: { text: string; type: 'award' | 'waitlist' };
   /** A square picture in /public/projects/icons, 256 px. Without one a glyph is drawn. */
   icon?: string;
+  /** Drawn in place of an icon, for open source that has none of its own. */
+  glyph?: Glyph;
   /** The icon's main colour. The card picks it up on hover. */
   accent?: string;
   /** GitHub stars, only where the number says something. */
   stars?: number;
 }
+
+export type Glyph =
+  | 'bike'
+  | 'plug'
+  | 'cluster'
+  | 'fence'
+  | 'lock'
+  | 'bars'
+  | 'layers'
+  | 'puzzle';
 
 /** A small app that is listed by name and icon only. */
 export interface SmallApp {
@@ -273,7 +287,22 @@ export const webProjects: Project[] = [
 
 const github = (repo: string) => `https://github.com/meliharik/${repo}`;
 
+// Strongest first. The first four are shown as cards on the home page.
 export const openSource: Project[] = [
+  {
+    title: 'Tartu Smart Bike analysis',
+    tagline: "How Tartu rides its smart bikes, from 19,500 trips and 1.5 million GPS points.",
+    description:
+      "Mobility analysis of Tartu's smart bike share from 19,500 trips and 1.5 million GPS points: interactive maps, a station network graph, usage and route clustering, anomaly detection and a demand forecast, in Python.",
+    url: 'https://meliharik.github.io/tartu-bike-analysis/',
+    urlLabel: 'Live gallery',
+    year: 2025,
+    platforms: 'Python',
+    stack: ['pandas', 'scikit-learn', 'NetworkX', 'Folium'],
+    links: [{ label: 'GitHub', url: github('tartu-bike-analysis') }],
+    glyph: 'bike',
+    accent: '#3b82f6',
+  },
   {
     title: 'Portman',
     tagline: 'Menu bar app that shows what is listening on every port, and stops it.',
@@ -283,6 +312,8 @@ export const openSource: Project[] = [
     year: 2026,
     platforms: 'macOS',
     stack: ['Swift', 'Homebrew'],
+    glyph: 'plug',
+    accent: '#f97316',
   },
   {
     title: 'edge-llm-cluster',
@@ -293,6 +324,33 @@ export const openSource: Project[] = [
     year: 2026,
     platforms: 'Swift',
     stack: ['Swift', 'MLX'],
+    glyph: 'cluster',
+    accent: '#8b5cf6',
+  },
+  {
+    title: 'Geo-fencing engine',
+    tagline: 'Checks scooter GPS streams against zones in real time.',
+    description:
+      'Spring Boot, PostGIS and Redis service that checks scooter GPS streams against zones in real time.',
+    url: github('realtime_geo_fencing_service'),
+    year: 2025,
+    platforms: 'Java',
+    stack: ['Spring Boot', 'PostGIS', 'Redis'],
+    links: [{ label: 'Docs', url: 'https://meliharik.github.io/realtime_geo_fencing_service/' }],
+    glyph: 'fence',
+    accent: '#10b981',
+  },
+  {
+    title: 'Encrypted messaging app',
+    tagline: 'Chat app where keys stay on the device and the server sees ciphertext.',
+    description:
+      'Flutter chat app with end-to-end encryption: keys are made on the device and the server only ever sees ciphertext.',
+    url: github('end2end_messaging'),
+    year: 2023,
+    platforms: 'Flutter',
+    stack: ['Flutter', 'RSA', 'AES'],
+    glyph: 'lock',
+    accent: '#f59e0b',
   },
   {
     title: 'Ripstop SDKs',
@@ -315,6 +373,8 @@ export const openSource: Project[] = [
     year: 2025,
     platforms: 'Web',
     stack: ['React', 'Chrome extension'],
+    glyph: 'bars',
+    accent: '#0ea5e9',
   },
   {
     title: 'Flutter clean MVVM starter',
@@ -325,36 +385,8 @@ export const openSource: Project[] = [
     year: 2025,
     platforms: 'Flutter',
     stack: ['Flutter', 'Dart'],
-  },
-  {
-    title: 'Tartu bike-share analysis',
-    tagline: "19,500 trips and 1.5 million GPS points from Tartu's smart bikes.",
-    description:
-      "19,500 trips and 1.5 million GPS points from Tartu's smart bikes, analysed with Python and geospatial tools.",
-    url: github('tartu-bike-analysis'),
-    year: 2025,
-    platforms: 'Python',
-    stack: ['Python'],
-  },
-  {
-    title: 'Geo-fencing engine',
-    tagline: 'Checks scooter GPS streams against zones in real time.',
-    description:
-      'Spring Boot, PostGIS and Redis service that checks scooter GPS streams against zones in real time.',
-    url: github('realtime_geo_fencing_service'),
-    year: 2025,
-    platforms: 'Java',
-    stack: ['Spring Boot', 'PostGIS', 'Redis'],
-  },
-  {
-    title: 'Encrypted messaging app',
-    tagline: 'Chat app where keys stay on the device and the server sees ciphertext.',
-    description:
-      'Flutter chat app with end-to-end encryption: keys are made on the device and the server only ever sees ciphertext.',
-    url: github('end2end_messaging'),
-    year: 2023,
-    platforms: 'Flutter',
-    stack: ['Flutter', 'RSA', 'AES'],
+    glyph: 'layers',
+    accent: '#38bdf8',
   },
   {
     title: 'Flutter Chrome extensions',
@@ -366,6 +398,8 @@ export const openSource: Project[] = [
     platforms: 'Flutter',
     stack: ['Flutter web'],
     stars: 12,
+    glyph: 'puzzle',
+    accent: '#ec4899',
   },
 ];
 
