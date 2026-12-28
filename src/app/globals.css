@@ -38,10 +38,13 @@ html.dark {
   text-decoration-color: rgb(255 255 255 / 0.7);
 }
 
-/* Staggered entrance */
+/* Staggered entrance. It starts at 0.01 rather than 0 on purpose: Chrome does
+   not count fully transparent content as painted, and a fade from 0 runs on
+   the compositor with no repaint after it. So a text-only page (/uses,
+   /projects) never recorded a first contentful paint at all. */
 @keyframes enter {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(10px);
   }
   to {
