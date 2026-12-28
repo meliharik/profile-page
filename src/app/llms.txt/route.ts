@@ -1,0 +1,107 @@
+// /llms.txt: the site as plain text for AI assistants and their crawlers.
+// Built from the same data as the pages, so it cannot fall behind them.
+import { contributionsData } from '@/lib/data/contributions';
+import { educationData } from '@/lib/data/education';
+import { experienceData } from '@/lib/data/experience';
+import { presentationsData } from '@/lib/data/presentations';
+import {
+  apps,
+  earlierApps,
+  openSource,
+  projects,
+  webProjects,
+  type Project,
+} from '@/lib/data/projects';
+import { BLOG_URL, SITE_UPDATED, SITE_URL, profiles } from '@/lib/data/site';
+
+export const dynamic = 'force-static';
+
+const entry = (project: Project) => {
+  const links = (project.links ?? [])
+    .map((link) => `[${link.label}](${link.url})`)
+    .join(', ');
+  const note = !project.badge
+    ? ''
+    : project.badge.type === 'waitlist'
+      ? ' Waitlist open.'
+      : ` ${project.badge.text}.`;
+  return `- [${project.title}](${project.url}) (${project.platforms}, ${project.year}): ${project.description}${note}${links ? ` ${links}` : ''}`;
+};
+
+export function GET() {
+  const [job] = experienceData;
+  const [masters, bachelors] = educationData;
+  const others = contributionsData.others.map((repo) => repo.project);
+
+  const body = `# Melih Arık
+
+> Melih Arık (also written Melih Arik) is a software engineer based in Tallinn, Estonia. He works as a ${job.title} at ${job.company} and has shipped 30+ apps of his own to the App Store and Google Play with SwiftUI, Kotlin, Flutter and React Native, most recently Questlock, Ringo and Hetku. He is open to freelance work.
+
+Last updated: ${SITE_UPDATED}
+
+## About
+
+- Role: ${job.title} (mobile focus: iOS, Android, cross-platform)
+- Company: ${job.company}, ${job.location} (${job.period}). ${job.description}
+- Before that: ${experienceData
+    .slice(1, 4)
+    .map((item) => `${item.title}, ${item.company} (${item.period})`)
+    .join('; ')}
+- Education: ${[masters, bachelors]
+    .map((item) => `${item.degree} in ${item.field}, ${item.institution} (${item.period})`)
+    .join('; ')}
+- Skills: Swift, SwiftUI, Kotlin, Jetpack Compose, Flutter, Dart, React Native, TypeScript, Next.js, SvelteKit, Hono, NestJS, Firebase, Spring Boot
+- Languages: English, Turkish
+- Open to freelance work on iOS and Android apps. Book a call: ${profiles.calendar}
+
+## Selected projects
+
+${projects.map(entry).join('\n')}
+
+## More apps
+
+${apps.map(entry).join('\n')}
+- Earlier apps, still on the App Store: ${earlierApps
+    .map((app) => `[${app.title}](${app.url}) (${app.year})`)
+    .join(', ')}
+
+## Web
+
+${webProjects.map(entry).join('\n')}
+
+## Open source
+
+${openSource.map(entry).join('\n')}
+- ${contributionsData.highlight.project}: ${contributionsData.highlight.description}, ${contributionsData.highlight.meta} pull requests
+- Documentation and code sample fixes merged into ${others.slice(0, -1).join(', ')} and ${others.at(-1)}
+- 18 merged pull requests across 12 open-source projects
+
+## Talks and research
+
+${presentationsData.map((talk) => `- "${talk.title}", ${talk.event} (${talk.date})`).join('\n')}
+- Paper: "Encrypted Messaging Application Combining AES and RSA Algorithms" (ICETI'24, first author)
+
+## Pages
+
+- [Home](${SITE_URL}): who I am, experience, selected projects, talks, writing
+- [Projects](${SITE_URL}/projects): every app, web product and open-source project
+- [Uses](${SITE_URL}/uses): the tools, languages and services I build with
+- [Blog](${BLOG_URL}): writing on mobile development, developer tools and side projects
+
+## Links
+
+- Website: ${SITE_URL}
+- Blog: ${BLOG_URL}
+- GitHub: ${profiles.github}
+- LinkedIn: ${profiles.linkedin}
+- X: ${profiles.x}
+- Medium: ${profiles.medium}
+- App Store: ${profiles.appStore}
+- Google Play: ${profiles.googlePlay}
+- Email: ${profiles.email}
+`;
+
+  return new Response(body, {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}

@@ -1,11 +1,13 @@
 // Tells Bing (and other IndexNow engines) that the site changed.
-// Runs after every production build; never fails the build.
+// Runs after every build, but only pings from a Netlify production deploy:
+// a local or preview build would announce pages that are not live yet.
+// Never fails the build.
 const KEY = '618c88d2543f4aec975837bdb9cae508';
 const HOST = 'meliharik.dev';
-const URLS = [`https://${HOST}`, `https://${HOST}/uses`];
+const URLS = [`https://${HOST}`, `https://${HOST}/projects`, `https://${HOST}/uses`];
 
-if (process.env.CONTEXT && process.env.CONTEXT !== 'production') {
-  console.log(`IndexNow skipped (${process.env.CONTEXT})`);
+if (process.env.CONTEXT !== 'production') {
+  console.log(`IndexNow skipped (${process.env.CONTEXT ?? 'local build'})`);
   process.exit(0);
 }
 
