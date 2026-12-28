@@ -23,6 +23,8 @@ const description =
 
 const repo = 'https://github.com/meliharik/tartu-bike-analysis';
 const gallery = 'https://meliharik.github.io/tartu-bike-analysis/';
+// The city's open data behind the analysis. Its licence asks for this credit.
+const dataset = 'https://andmed.eesti.ee/datasets/tartu-linnavalitsuse-andmekogud-rattaringlus';
 const project = 'Tartu Smart Bike analysis';
 
 export const metadata = pageMetadata({ title, description, path });
@@ -46,7 +48,7 @@ const jsonLd = {
         url: SITE_URL,
       },
       about: ['Bike sharing', 'Tartu', 'Urban mobility', 'Data analysis'],
-      isBasedOn: repo,
+      isBasedOn: [repo, dataset],
     },
     {
       '@type': 'BreadcrumbList',
@@ -387,6 +389,12 @@ export default function TartuSmartBike() {
               </li>
             ))}
           </ul>
+          <p className="mt-8 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+            Data: <A href={dataset}>Smart Bike statistics for July 2019</A>, published by Tartu City
+            Government under{' '}
+            <A href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</A>. I cleaned
+            it, counted it and drew it; the numbers and the map on this page carry the same licence.
+          </p>
         </Section>
       </Suspense>
 

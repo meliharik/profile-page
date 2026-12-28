@@ -1,5 +1,8 @@
 // Tartu Smart Bike, July 2019: the numbers behind /projects/tartu-smart-bike.
 //
+// The data is the city's own: Smart Bike statistics for July 2019, published by
+// Tartu City Government under CC BY-SA 3.0.
+//
 // Everything here is counted from the four trip files of the analysis
 // (github.com/meliharik/tartu-bike-analysis, data/routes_*.csv) after the
 // project's own cleaning: a valid start and end time, a duration between zero
