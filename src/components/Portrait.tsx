@@ -60,10 +60,16 @@ export function Portrait() {
       easing: 'cubic-bezier(0.4, 0, 1, 1)',
       fill: 'forwards',
     });
-    motion.onfinish = () => {
+    const done = () => {
+      // Already closed, or closed and opened again since.
+      if (!element.open || !element.dataset.closing) return;
       element.close();
       motion.cancel();
     };
+    motion.onfinish = done;
+    // The timer is the backstop: where animations do not advance (a throttled
+    // tab, a browser told to skip them) the photo must still close.
+    window.setTimeout(done, 280);
   };
 
   return (
