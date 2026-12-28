@@ -4,7 +4,12 @@
 // Never fails the build.
 const KEY = '618c88d2543f4aec975837bdb9cae508';
 const HOST = 'meliharik.dev';
-const URLS = [`https://${HOST}`, `https://${HOST}/projects`, `https://${HOST}/uses`];
+const URLS = [
+  `https://${HOST}`,
+  `https://${HOST}/projects`,
+  `https://${HOST}/projects/tartu-smart-bike`,
+  `https://${HOST}/uses`,
+];
 
 if (process.env.CONTEXT !== 'production') {
   console.log(`IndexNow skipped (${process.env.CONTEXT ?? 'local build'})`);

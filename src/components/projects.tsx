@@ -3,8 +3,16 @@
 import Image from 'next/image';
 import { contributions, mergedUrl } from '@/lib/data/contributions';
 import type { Glyph, Project, ProjectLink, SmallApp } from '@/lib/data/projects';
+import { SITE_URL } from '@/lib/data/site';
 
 const external = { target: '_blank', rel: 'noopener' } as const;
+
+const isOwn = (url: string) => url.startsWith(`${SITE_URL}/`);
+
+// A page of this site opens in place, as a path, so it also works on a preview
+// deploy. Everything else opens in a new tab.
+const to = (url: string) =>
+  isOwn(url) ? { href: url.slice(SITE_URL.length) } : { href: url, ...external };
 
 // The shape of an iOS icon, close enough at these sizes. The hairline keeps a
 // black icon visible on a dark page and a white one on a light page.
@@ -149,8 +157,7 @@ export const ProjectCard = ({
       <div className="min-w-0 flex-1">
         <h3 className="font-medium leading-6 text-neutral-900 [overflow-wrap:anywhere] dark:text-neutral-100">
           <a
-            href={project.url}
-            {...external}
+            {...to(project.url)}
             data-project={project.title}
             className="outline-none after:absolute after:inset-0 after:rounded-2xl"
           >
@@ -170,7 +177,7 @@ export const ProjectCard = ({
         aria-hidden
         className="mt-0.5 text-sm text-neutral-300 transition duration-200 group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-neutral-700 motion-reduce:transition-none dark:text-neutral-600 dark:group-hover:text-neutral-200"
       >
-        ↗
+        {isOwn(project.url) ? '→' : '↗'}
       </span>
     </div>
 
@@ -189,8 +196,7 @@ export const ProjectCard = ({
           {destinations(project).map((link) => (
             <a
               key={link.url}
-              href={link.url}
-              {...external}
+              {...to(link.url)}
               data-project={project.title}
               className="rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-300 hover:bg-neutral-100 hover:text-neutral-950 dark:border-neutral-700/80 dark:bg-neutral-800/70 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:bg-neutral-800 dark:hover:text-white"
             >
@@ -226,24 +232,6 @@ export const AppShelf = ({ apps }: { apps: SmallApp[] }) => (
       </li>
     ))}
   </ul>
-);
-
-/** A small app on /projects: icon, name and year in one row. */
-export const SmallAppTile = ({ app }: { app: SmallApp }) => (
-  <a
-    href={app.url}
-    {...external}
-    data-project={app.title}
-    className="flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-2.5 transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900/60 dark:hover:border-neutral-700"
-  >
-    <ProjectIcon icon={app.icon} size={36} />
-    <span className="min-w-0">
-      <span className="block text-sm font-medium leading-snug text-neutral-800 dark:text-neutral-200">
-        {app.title}
-      </span>
-      <span className="block text-xs text-neutral-500 dark:text-neutral-400">{app.year}</span>
-    </span>
-  </a>
 );
 
 /** The projects that took a pull request of mine, each linked to the list of them. */

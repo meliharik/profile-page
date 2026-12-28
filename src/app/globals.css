@@ -102,6 +102,46 @@ html.dark {
   }
 }
 
+/* The large photo behind the one in the header (Portrait.tsx). The page dims
+   and stops scrolling while it is open. The backdrop fades in by itself and
+   fades out while the photo travels back; the gutter is kept so the page does
+   not jump sideways where scrollbars take up room. */
+.portrait::backdrop {
+  background: rgb(10 10 10 / 0.84);
+  backdrop-filter: blur(6px);
+  transition: opacity 200ms ease;
+}
+
+@starting-style {
+  .portrait[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.portrait[data-closing]::backdrop {
+  opacity: 0;
+}
+
+html:has(.portrait[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait::backdrop {
+    transition: none;
+  }
+}
+
+/* The GPS dots of the Tartu map are a white-on-clear picture used as a mask,
+   so they take the chart's colour in both themes. */
+.tartu-gps {
+  background-color: currentColor;
+  opacity: 0.5;
+  -webkit-mask: url('/projects/tartu-gps.webp') center / 100% 100% no-repeat;
+  mask: url('/projects/tartu-gps.webp') center / 100% 100% no-repeat;
+}
+
 /* /projects: the filter is four radio buttons and the page hides the other
    sections by itself, with no script. A browser that does not know :has()
    simply shows everything. */

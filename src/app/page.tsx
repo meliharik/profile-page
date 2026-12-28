@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { experienceData } from '@/lib/data/experience';
 import {
   allProjects,
   appShelf,
-  earlierApps,
   openSource,
   projects,
   webProjects,
@@ -16,6 +14,7 @@ import { presentationsData } from '@/lib/data/presentations';
 import { BLOG_URL, PERSON_ID, SITE_UPDATED, SITE_URL, profiles } from '@/lib/data/site';
 import { A, Section, SiteFooter, stagger } from '@/components/site';
 import { AppShelf, ContributionChips, ProjectCard } from '@/components/projects';
+import { Portrait } from '@/components/Portrait';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { TrackClicks } from '@/components/TrackClicks';
 
@@ -75,8 +74,8 @@ const formatDate = (date: string) =>
 const projectUrl = (title: string) =>
   projects.find((project) => project.title === title)?.url ?? '/projects';
 
-// Everything /projects lists: the described projects and the small apps.
-const projectCount = allProjects.length + earlierApps.length;
+// Everything /projects lists.
+const projectCount = allProjects.length;
 
 // My own repositories that get a card on the home page. The rest are on /projects.
 const ownRepos = openSource.slice(0, 4);
@@ -197,14 +196,7 @@ export default async function Home() {
         className="animate-enter flex items-center gap-4"
         style={stagger(0)}
       >
-        <Image
-          src="/profile.jpeg"
-          alt="Melih Arık"
-          width={48}
-          height={48}
-          priority
-          className="h-12 w-12 rounded-full object-cover"
-        />
+        <Portrait />
         <div>
           <h1 className="text-base font-medium text-neutral-900 dark:text-neutral-100">
             Melih Arık
@@ -224,8 +216,8 @@ export default async function Home() {
       >
         <p>
           Building apps in Tallinn, Estonia.{' '}
-          <A href="/projects">30+ shipped</A> to the App Store and Google Play,
-          most recently{' '}
+          30+ shipped to the <A href={profiles.appStore}>App Store</A> and{' '}
+          <A href={profiles.googlePlay}>Google Play</A>, most recently{' '}
           <A href={projectUrl('Questlock')} project="Questlock">
             Questlock
           </A>

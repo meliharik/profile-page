@@ -2,7 +2,6 @@ import Link from 'next/link';
 import {
   allProjects,
   apps,
-  earlierApps,
   openSource,
   projects,
   webProjects,
@@ -12,12 +11,12 @@ import { contributions, mergedTotal } from '@/lib/data/contributions';
 import { PERSON_ID, SITE_UPDATED, SITE_URL, profiles } from '@/lib/data/site';
 import { pageMetadata } from '@/lib/metadata';
 import { A, Section, SiteFooter, stagger } from '@/components/site';
-import { ContributionChips, ProjectCard, SmallAppTile } from '@/components/projects';
+import { ContributionChips, ProjectCard } from '@/components/projects';
 import { TrackClicks } from '@/components/TrackClicks';
 
 const url = `${SITE_URL}/projects`;
 const description =
-  'Apps, web products and open source by Melih Arık: Hetku, Ringo, Questlock, Lift, SaveMyPosts, Ripstop and a dozen more apps on the App Store.';
+  'Selected apps, web products and open source by Melih Arık: Hetku, Ringo, Questlock, Lift, SaveMyPosts, Ripstop, Misbo and an analysis of Tartu\'s smart bikes.';
 
 export const metadata = pageMetadata({ title: 'Projects', description, path: '/projects' });
 
@@ -68,8 +67,8 @@ const jsonLd = {
 // The filter: one radio button per kind. globals.css hides the sections that
 // do not match the one that is checked, so it works without a script.
 const kinds = [
-  { id: 'all', label: 'All', count: allProjects.length + earlierApps.length },
-  { id: 'apps', label: 'Apps', count: appList.length + earlierApps.length },
+  { id: 'all', label: 'All', count: allProjects.length },
+  { id: 'apps', label: 'Apps', count: appList.length },
   { id: 'web', label: 'Web and tools', count: webList.length },
   { id: 'open-source', label: 'Open source', count: openSource.length },
 ];
@@ -103,10 +102,10 @@ export default function Projects() {
           Projects
         </h1>
         <p className="mt-3 max-w-xl leading-relaxed text-neutral-600 dark:text-neutral-400">
-          Everything of mine that is live right now: apps on the{' '}
+          The work I would show first: apps I am still building, a few things
+          on the web, and open source. Every other app of mine is on my{' '}
           <A href={profiles.appStore}>App Store</A> and{' '}
-          <A href={profiles.googlePlay}>Google Play</A>, a few things on the web,
-          and open source. Apps I have retired are left out.
+          <A href={profiles.googlePlay}>Google Play</A> pages.
         </p>
 
         <fieldset className="mt-8">
@@ -132,22 +131,8 @@ export default function Projects() {
         </fieldset>
       </div>
 
-      <Section
-        title="Apps"
-        index={1}
-        id="apps"
-        kind="apps"
-        action={appList.length + earlierApps.length}
-      >
+      <Section title="Apps" index={1} id="apps" kind="apps" action={appList.length}>
         <Cards items={appList} />
-        <p className="mb-3 mt-8 text-sm text-neutral-500 dark:text-neutral-400">
-          Earlier apps, still on the App Store
-        </p>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {earlierApps.map((app) => (
-            <SmallAppTile key={app.title} app={app} />
-          ))}
-        </div>
       </Section>
 
       <Section title="Web and tools" index={2} id="web" kind="web" action={webList.length}>

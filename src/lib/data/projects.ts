@@ -1,5 +1,6 @@
 // Everything here feeds the home page, /projects, the structured data and
 // /llms.txt, so a project is described once.
+import { SITE_URL } from './site';
 
 export interface ProjectLink {
   label: string;
@@ -12,7 +13,7 @@ export interface Project {
   tagline: string;
   /** The full sentence, for the structured data and /llms.txt. */
   description: string;
-  /** Where the title links to. */
+  /** Where the title links to. A page of this site is written in full too. */
   url: string;
   /** What to call that link when "Website" is not right, as in "Live gallery". */
   urlLabel?: string;
@@ -45,11 +46,10 @@ export type Glyph =
   | 'layers'
   | 'puzzle';
 
-/** A small app that is listed by name and icon only. */
+/** An app on the shelf of the home page: name and icon only. */
 export interface SmallApp {
   title: string;
   url: string;
-  year: number;
   icon: string;
 }
 
@@ -151,8 +151,9 @@ export const projects: Project[] = [
   },
 ];
 
-// Other apps that are on the App Store today. Not every one is sold in every
-// country, so these link to the US page, which always opens.
+// The other apps I still work on, strongest first. Not every one is sold in
+// every country, so these link to the US page, which always opens. The apps I
+// no longer work on are left out: my App Store page has them.
 export const apps: Project[] = [
   {
     title: 'Beatzy',
@@ -165,6 +166,21 @@ export const apps: Project[] = [
     icon: icon('beatzy'),
     accent: '#b9d94a',
     badge: { text: 'Top 100 on App Store', type: 'award' },
+  },
+  {
+    title: 'Smart CV',
+    tagline: 'Resume builder with 12 templates, AI cover letters and PDF export.',
+    description:
+      'Resume builder with 12 templates, AI cover letters and PDF export, plus a free ATS checker on the web.',
+    url: 'https://smartcv.meliharik.dev',
+    year: 2024,
+    platforms: 'iOS, web',
+    links: [
+      appStore(6529535628, 'us/app/resume-builder-ai-smart-cv'),
+      { label: 'ATS checker', url: 'https://smartcv.meliharik.dev/ats-checker/' },
+    ],
+    icon: icon('smartcv'),
+    accent: '#3b5b9a',
   },
   {
     title: 'SumTube',
@@ -188,73 +204,6 @@ export const apps: Project[] = [
     links: [appStore(6741022190, 'us/app/interior-design-ai-dreamspace')],
     icon: icon('dreamspace'),
     accent: '#4b82e8',
-  },
-  {
-    title: 'Smart CV',
-    tagline: 'Resume builder with 12 templates, AI cover letters and PDF export.',
-    description:
-      'Resume builder with 12 templates, AI cover letters and PDF export, plus a free ATS checker on the web.',
-    url: 'https://smartcv.meliharik.dev',
-    year: 2024,
-    platforms: 'iOS, web',
-    links: [
-      appStore(6529535628, 'us/app/resume-builder-ai-smart-cv'),
-      { label: 'ATS checker', url: 'https://smartcv.meliharik.dev/ats-checker/' },
-    ],
-    icon: icon('smartcv'),
-    accent: '#3b5b9a',
-  },
-];
-
-// Smaller apps, still on the App Store. Name and icon only.
-export const earlierApps: SmallApp[] = [
-  {
-    title: 'Tattooz AI',
-    url: 'https://apps.apple.com/us/app/tattooz-ai-tattoo-design/id6755244792',
-    year: 2025,
-    icon: icon('tattooz-ai'),
-  },
-  {
-    title: 'PixToy',
-    url: 'https://apps.apple.com/us/app/pixtoy-ai-toy-image-maker/id6745448207',
-    year: 2025,
-    icon: icon('pixtoy'),
-  },
-  {
-    title: 'Animefy',
-    url: 'https://apps.apple.com/us/app/animefy-ai-anime-art-maker/id6744110235',
-    year: 2025,
-    icon: icon('animefy'),
-  },
-  {
-    title: 'Logo AI',
-    url: 'https://apps.apple.com/us/app/logo-ai-design-generator/id6740742414',
-    year: 2025,
-    icon: icon('logo-ai'),
-  },
-  {
-    title: 'ImagePro',
-    url: 'https://apps.apple.com/us/app/imagepro-ai-image-enhancer/id6504120048',
-    year: 2024,
-    icon: icon('imagepro'),
-  },
-  {
-    title: 'FutureBaby',
-    url: 'https://apps.apple.com/us/app/ai-baby-generator-futurebaby/id6502942597',
-    year: 2024,
-    icon: icon('futurebaby'),
-  },
-  {
-    title: 'AI Sticker Maker',
-    url: 'https://apps.apple.com/us/app/ai-sticker-maker-meme-emoji/id6499468214',
-    year: 2024,
-    icon: icon('ai-sticker-maker'),
-  },
-  {
-    title: 'CreateINK',
-    url: 'https://apps.apple.com/us/app/ai-tattoo-generator-createink/id6479847530',
-    year: 2024,
-    icon: icon('createink'),
   },
 ];
 
@@ -291,15 +240,18 @@ const github = (repo: string) => `https://github.com/meliharik/${repo}`;
 export const openSource: Project[] = [
   {
     title: 'Tartu Smart Bike analysis',
-    tagline: "How Tartu rides its smart bikes, from 19,500 trips and 1.5 million GPS points.",
+    tagline: "How Tartu rides its smart bikes, from 19,300 trips and 1.5 million GPS points.",
     description:
-      "Mobility analysis of Tartu's smart bike share from 19,500 trips and 1.5 million GPS points: interactive maps, a station network graph, usage and route clustering, anomaly detection and a demand forecast, in Python.",
-    url: 'https://meliharik.github.io/tartu-bike-analysis/',
-    urlLabel: 'Live gallery',
+      "Mobility analysis of Tartu's smart bike share from 19,300 trips and 1.5 million GPS points: maps, a station network graph, usage and route clustering, anomaly detection and a demand forecast, in Python.",
+    url: `${SITE_URL}/projects/tartu-smart-bike`,
+    urlLabel: 'The analysis',
     year: 2025,
     platforms: 'Python',
     stack: ['pandas', 'scikit-learn', 'NetworkX', 'Folium'],
-    links: [{ label: 'GitHub', url: github('tartu-bike-analysis') }],
+    links: [
+      { label: 'Figures', url: 'https://meliharik.github.io/tartu-bike-analysis/' },
+      { label: 'GitHub', url: github('tartu-bike-analysis') },
+    ],
     glyph: 'bike',
     accent: '#3b82f6',
   },
@@ -407,12 +359,8 @@ export const openSource: Project[] = [
 export const allProjects: Project[] = [...projects, ...apps, ...webProjects, ...openSource];
 
 /** The apps that sit under the six cards on the home page, as icons. */
-export const appShelf: SmallApp[] = [
-  ...apps.map(({ title, url, year, icon: picture }) => ({
-    title,
-    url,
-    year,
-    icon: picture ?? '',
-  })),
-  ...earlierApps,
-];
+export const appShelf: SmallApp[] = apps.map(({ title, url, icon: picture }) => ({
+  title,
+  url,
+  icon: picture ?? '',
+}));
