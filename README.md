@@ -12,7 +12,7 @@ Personal website of [Melih Arık](https://meliharik.dev). A minimal, typography-
 - **Minimal, content-first design**: single narrow column, quiet link underlines, subtle staggered entrance animation
 - **Light / dark theme**: manual toggle persisted in `localStorage`, defaults to system preference, no flash on load
 - **Server-side blog feed**: latest posts read from the blog's RSS at build time and refreshed hourly with ISR, no third-party RSS proxy
-- **Projects page**: `/projects` lists every app, web product and open-source project from one data file
+- **Projects page**: `/projects` lists every app, web product and open-source project from one data file, as cards with their real icons and a filter that works without JavaScript
 - **SEO-ready**: WebSite, ProfilePage and Person JSON-LD, Open Graph image generated with `next/og`, sitemap, robots, and an `llms.txt` for AI crawlers generated from the same data as the pages
 - **Fully static**: every page prerendered, ~100 kB first-load JS
 - **Analytics-optional**: Google Analytics and Microsoft Clarity load only when their env vars are set, and never on deploy previews or localhost

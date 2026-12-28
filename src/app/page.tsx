@@ -2,12 +2,20 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { experienceData } from '@/lib/data/experience';
-import { projects, moreProjects, type FeaturedProject } from '@/lib/data/projects';
+import {
+  allProjects,
+  appShelf,
+  earlierApps,
+  openSource,
+  projects,
+  webProjects,
+} from '@/lib/data/projects';
 import { educationData } from '@/lib/data/education';
-import { contributionsData } from '@/lib/data/contributions';
+import { contributions, mergedTotal, mergedUrl } from '@/lib/data/contributions';
 import { presentationsData } from '@/lib/data/presentations';
 import { BLOG_URL, PERSON_ID, SITE_UPDATED, SITE_URL, profiles } from '@/lib/data/site';
-import { A, Badge, Section, SiteFooter, stagger } from '@/components/site';
+import { A, Section, SiteFooter, stagger } from '@/components/site';
+import { AppShelf, ContributionChips, ProjectCard } from '@/components/projects';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { TrackClicks } from '@/components/TrackClicks';
 
@@ -64,40 +72,17 @@ const years = (period: string) => {
 const formatDate = (date: string) =>
   new Date(date).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 
-const Shot = ({
-  project,
-  sizes,
-  priority = false,
-  className = '',
-}: {
-  project: FeaturedProject;
-  sizes: string;
-  priority?: boolean;
-  className?: string;
-}) => (
-  <a
-    href={project.url}
-    target="_blank"
-    rel="noopener"
-    data-project={project.title}
-    className={`group block overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800 ${className}`}
-    tabIndex={-1}
-    aria-hidden
-  >
-    <Image
-      src={project.image}
-      alt=""
-      width={1000}
-      height={625}
-      sizes={sizes}
-      priority={priority}
-      className="w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-    />
-  </a>
-);
-
 const projectUrl = (title: string) =>
   projects.find((project) => project.title === title)?.url ?? '/projects';
+
+// Everything /projects lists: the described projects and the small apps.
+const projectCount = allProjects.length + earlierApps.length;
+
+// The repositories named under the cards. The rest are on /projects.
+const ownRepos = openSource.slice(0, 3);
+
+// The one contribution that was more than a fix gets its own line.
+const [riverpod] = contributions;
 
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const PROFILE_ID = `${SITE_URL}/#profile`;
@@ -270,11 +255,11 @@ export default async function Home() {
             >
               <p className="text-neutral-800 dark:text-neutral-200">
                 {job.title}{' '}
-                <span className="text-neutral-400 dark:text-neutral-500">
+                <span className="text-neutral-500 dark:text-neutral-400">
                   · {job.company}
                 </span>
               </p>
-              <p className="shrink-0 text-sm tabular-nums text-neutral-400 dark:text-neutral-500">
+              <p className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-400">
                 {years(job.period)}
               </p>
             </div>
@@ -282,77 +267,76 @@ export default async function Home() {
         </div>
       </Section>
 
-      <Section title="Projects" index={3}>
-        {/* Phones: compact rows with a small thumbnail. sm and up: two columns of screenshots. */}
-        <div className="grid gap-y-6 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-8">
-          {projects.map((project, i) => (
-            <div key={project.title} className="flex items-start gap-4 sm:block">
-              <Shot
-                project={project}
-                priority={i < 2}
-                sizes="(max-width: 640px) 96px, 280px"
-                className="w-24 shrink-0 rounded-lg sm:w-auto sm:rounded-xl"
-              />
-              <div className="min-w-0 sm:mt-2.5">
-                <p className="flex flex-wrap items-baseline gap-y-1">
-                  <A href={project.url} arrow project={project.title}>
-                    {project.title}
-                  </A>
-                  <Badge badge={project.badge} href={project.url} project={project.title} />
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
-                  {project.description}
-                </p>
-              </div>
-            </div>
+      <Section
+        title="Projects"
+        index={3}
+        action={
+          <Link
+            href="/projects"
+            className="transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
+          >
+            All {projectCount} →
+          </Link>
+        }
+      >
+        <div className="grid gap-3 sm:grid-cols-2">
+          {projects.map((project) => (
+            <ProjectCard key={project.title} project={project} />
           ))}
         </div>
 
+        <p className="mb-4 mt-9 text-sm text-neutral-500 dark:text-neutral-400">
+          Also on the App Store
+        </p>
+        <AppShelf apps={appShelf} />
+
         <p className="mt-8 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
-          Also built{' '}
-          {moreProjects.map((project, i, all) => (
+          On the web:{' '}
+          {webProjects.map((project, i, all) => (
             <span key={project.title}>
               <A href={project.url} project={project.title}>
                 {project.title}
               </A>
-              {i < all.length - 2 ? ', ' : i === all.length - 2 ? ' and ' : '.'}
+              {i < all.length - 1 ? ' and ' : '. '}
             </span>
           ))}
-        </p>
-        <p className="mt-4 text-sm">
+          Open source:{' '}
+          {ownRepos.map((project, i, all) => (
+            <span key={project.title}>
+              <A href={project.url} project={project.title}>
+                {project.title}
+              </A>
+              {i < all.length - 2 ? ', ' : i === all.length - 2 ? ' and ' : '. '}
+            </span>
+          ))}
           <Link
             href="/projects"
-            className="text-neutral-400 transition-colors hover:text-neutral-800 dark:text-neutral-500 dark:hover:text-neutral-200"
+            className="whitespace-nowrap text-neutral-800 transition-colors hover:text-neutral-950 dark:text-neutral-200 dark:hover:text-white"
           >
-            All projects →
+            See all {projectCount} →
           </Link>
         </p>
       </Section>
 
-      <Section title="Open Source" index={4}>
+      <Section
+        title="Open Source"
+        index={4}
+        action={`${mergedTotal} merged pull requests`}
+      >
         <div className="space-y-4">
           <div className="flex items-baseline justify-between gap-6">
             <p>
-              <A href={contributionsData.highlight.url}>
-                {contributionsData.highlight.project}
-              </A>{' '}
-              <span className="text-neutral-400 dark:text-neutral-500">
-                · {contributionsData.highlight.description}
-              </span>
+              <A href={mergedUrl(riverpod.repo)}>{riverpod.project}</A>{' '}
+              <span className="text-neutral-500 dark:text-neutral-400">· {riverpod.note}</span>
             </p>
-            <p className="shrink-0 text-sm tabular-nums text-neutral-400 dark:text-neutral-500">
-              {contributionsData.highlight.meta}
+            <p className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-400">
+              {riverpod.merged} merged
             </p>
           </div>
           <p className="text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
-            Documentation and code sample fixes merged into{' '}
-            {contributionsData.others.map((repo, i, all) => (
-              <span key={repo.project}>
-                <A href={repo.url}>{repo.project}</A>
-                {i < all.length - 2 ? ', ' : i === all.length - 2 ? ' and ' : '.'}
-              </span>
-            ))}
+            Fixes to the documentation and code samples of {contributions.length - 1} more:
           </p>
+          <ContributionChips skip={[riverpod.project]} />
         </div>
       </Section>
 
@@ -371,11 +355,11 @@ export default async function Home() {
                     {talk.title}
                   </span>
                 )}{' '}
-                <span className="text-neutral-400 dark:text-neutral-500">
+                <span className="text-neutral-500 dark:text-neutral-400">
                   · {talk.event.split(' - ')[0]}
                 </span>
               </p>
-              <p className="shrink-0 text-sm tabular-nums text-neutral-400 dark:text-neutral-500">
+              <p className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-400">
                 {talk.date}
               </p>
             </div>
@@ -394,7 +378,7 @@ export default async function Home() {
                 <p>
                   <A href={post.link}>{post.title}</A>
                 </p>
-                <p className="shrink-0 text-sm tabular-nums text-neutral-400 dark:text-neutral-500">
+                <p className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-400">
                   {formatDate(post.pubDate)}
                 </p>
               </div>
@@ -405,7 +389,7 @@ export default async function Home() {
               href={BLOG_URL}
               target="_blank"
               rel="noreferrer"
-              className="text-neutral-400 transition-colors hover:text-neutral-800 dark:text-neutral-500 dark:hover:text-neutral-200"
+              className="text-neutral-500 transition-colors hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200"
             >
               All posts ↗
             </a>
@@ -419,11 +403,11 @@ export default async function Home() {
             <A href="https://www.iceti.org/sites/default/files/iceti_2024_book_of_proceedings.pdf">
               Encrypted Messaging Application Combining AES and RSA Algorithms
             </A>{' '}
-            <span className="text-neutral-400 dark:text-neutral-500">
+            <span className="text-neutral-500 dark:text-neutral-400">
               · ICETI&apos;24, first author
             </span>
           </p>
-          <p className="shrink-0 text-sm tabular-nums text-neutral-400 dark:text-neutral-500">
+          <p className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-400">
             Oct 2024
           </p>
         </div>
@@ -448,11 +432,11 @@ export default async function Home() {
               >
                 <p className="text-neutral-800 dark:text-neutral-200">
                   {name}{' '}
-                  <span className="text-neutral-400 dark:text-neutral-500">
+                  <span className="text-neutral-500 dark:text-neutral-400">
                     · {detail}
                   </span>
                 </p>
-                <p className="shrink-0 text-sm tabular-nums text-neutral-400 dark:text-neutral-500">
+                <p className="shrink-0 text-sm tabular-nums text-neutral-500 dark:text-neutral-400">
                   {years(edu.period)}
                 </p>
               </div>

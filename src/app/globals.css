@@ -64,3 +64,49 @@ html.dark {
     animation: none;
   }
 }
+
+/* A project card picks up the colour of its icon when it is pointed at or
+   reached with the keyboard. The plain colour comes first for browsers
+   without color-mix(). */
+.project-card {
+  --accent: #a3a3a3;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  box-shadow: 0 14px 34px -22px var(--accent);
+  transform: translateY(-1px);
+}
+
+/* The title's link covers the whole card, so its focus ring is drawn around
+   the card. Not in the accent: a yellow ring on white is hard to see. */
+.project-card h3 a:focus-visible::after {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+}
+
+.dark .project-card h3 a:focus-visible::after {
+  outline-color: #fafafa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* /projects: the filter is four radio buttons and the page hides the other
+   sections by itself, with no script. A browser that does not know :has()
+   simply shows everything. */
+.projects:has(#kind-apps:checked) [data-kind]:not([data-kind='apps']),
+.projects:has(#kind-web:checked) [data-kind]:not([data-kind='web']),
+.projects:has(#kind-open-source:checked) [data-kind]:not([data-kind='open-source']) {
+  display: none;
+}

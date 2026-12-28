@@ -77,7 +77,7 @@ export default function Uses() {
       <div className="animate-enter" style={stagger(0)}>
         <Link
           href="/"
-          className="text-sm text-neutral-400 transition-colors hover:text-neutral-800 dark:text-neutral-500 dark:hover:text-neutral-200"
+          className="text-sm text-neutral-500 transition-colors hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200"
         >
           ← Melih Arık
         </Link>
@@ -96,7 +96,7 @@ export default function Uses() {
           className="animate-enter mt-14"
           style={stagger(i + 1)}
         >
-          <h2 className="text-xs font-medium uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+          <h2 className="text-xs font-medium uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
             {group.title}
           </h2>
           <div className="mt-5 space-y-3">
@@ -119,7 +119,7 @@ export default function Uses() {
       ))}
 
       <footer
-        className="animate-enter mt-20 border-t border-neutral-200/70 pt-8 text-sm text-neutral-400 dark:border-neutral-800 dark:text-neutral-500"
+        className="animate-enter mt-20 border-t border-neutral-200/70 pt-8 text-sm text-neutral-500 dark:border-neutral-800 dark:text-neutral-400"
         style={stagger(groups.length + 1)}
       >
         Inspired by{' '}

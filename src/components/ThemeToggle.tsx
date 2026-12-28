@@ -13,7 +13,7 @@ export const ThemeToggle = () => {
     <button
       onClick={toggle}
       aria-label="Toggle theme"
-      className="rounded-full p-2 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700 dark:text-neutral-500 dark:hover:bg-neutral-900 dark:hover:text-neutral-300"
+      className="rounded-full p-2 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-700 dark:text-neutral-500 dark:hover:bg-neutral-900 dark:hover:text-neutral-300"
     >
       {/* Moon, shown in light mode */}
       <svg

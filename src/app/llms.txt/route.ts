@@ -1,6 +1,6 @@
 // /llms.txt: the site as plain text for AI assistants and their crawlers.
 // Built from the same data as the pages, so it cannot fall behind them.
-import { contributionsData } from '@/lib/data/contributions';
+import { contributions, mergedTotal } from '@/lib/data/contributions';
 import { educationData } from '@/lib/data/education';
 import { experienceData } from '@/lib/data/experience';
 import { presentationsData } from '@/lib/data/presentations';
@@ -31,7 +31,8 @@ const entry = (project: Project) => {
 export function GET() {
   const [job] = experienceData;
   const [masters, bachelors] = educationData;
-  const others = contributionsData.others.map((repo) => repo.project);
+  const [highlight, ...rest] = contributions;
+  const others = rest.map((item) => item.project);
 
   const body = `# Melih Arık
 
@@ -72,9 +73,9 @@ ${webProjects.map(entry).join('\n')}
 ## Open source
 
 ${openSource.map(entry).join('\n')}
-- ${contributionsData.highlight.project}: ${contributionsData.highlight.description}, ${contributionsData.highlight.meta} pull requests
+- ${highlight.project}: ${highlight.note}, ${highlight.merged} merged pull requests
 - Documentation and code sample fixes merged into ${others.slice(0, -1).join(', ')} and ${others.at(-1)}
-- 18 merged pull requests across 12 open-source projects
+- ${mergedTotal} merged pull requests across ${contributions.length} open-source projects
 
 ## Talks and research
 

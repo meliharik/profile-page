@@ -1,7 +1,6 @@
 // Building blocks shared by the home page, /projects and the pitch pages.
 import Link from 'next/link';
 import { LocalTime } from '@/components/LocalTime';
-import type { Project } from '@/lib/data/projects';
 import { BLOG_URL, profiles } from '@/lib/data/site';
 
 export const stagger = (n: number) => ({ '--stagger': n } as React.CSSProperties);
@@ -54,36 +53,6 @@ export const A = ({
   );
 };
 
-export const Badge = ({
-  badge,
-  href,
-  project,
-}: {
-  badge?: Project['badge'];
-  href: string;
-  project: string;
-}) => {
-  if (!badge) return null;
-  if (badge.type === 'waitlist') {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener"
-        data-project={project}
-        className="ml-2 whitespace-nowrap rounded-full border border-emerald-600/30 px-2 py-0.5 text-xs text-emerald-700 transition-colors hover:border-emerald-600/60 hover:text-emerald-600 dark:border-emerald-500/30 dark:text-emerald-500 dark:hover:border-emerald-500/60 dark:hover:text-emerald-400"
-      >
-        {badge.text}
-      </a>
-    );
-  }
-  return (
-    <span className="ml-2 whitespace-nowrap text-xs text-amber-600/90 dark:text-amber-500/90">
-      {badge.text}
-    </span>
-  );
-};
-
 export const SectionTitle = ({
   children,
   id,
@@ -93,7 +62,7 @@ export const SectionTitle = ({
 }) => (
   <h2
     id={id}
-    className="text-xs font-medium uppercase tracking-widest text-neutral-400 dark:text-neutral-500"
+    className="text-xs font-medium uppercase tracking-widest text-neutral-500 dark:text-neutral-400"
   >
     {children}
   </h2>
@@ -104,14 +73,34 @@ export const Section = ({
   index,
   children,
   className = '',
+  action,
+  id,
+  kind,
 }: {
   title: string;
   index: number;
   children: React.ReactNode;
   className?: string;
+  /** Sits at the end of the title's line: a count, or a link to more. */
+  action?: React.ReactNode;
+  id?: string;
+  /** On /projects, the filter shows and hides sections by this. */
+  kind?: string;
 }) => (
-  <section className={`animate-enter mt-16 ${className}`} style={stagger(index)}>
-    <SectionTitle>{title}</SectionTitle>
+  <section
+    id={id}
+    data-kind={kind}
+    className={`animate-enter mt-16 scroll-mt-8 ${className}`}
+    style={stagger(index)}
+  >
+    <div className="flex items-baseline justify-between gap-6">
+      <SectionTitle>{title}</SectionTitle>
+      {action && (
+        <div className="shrink-0 text-xs tabular-nums text-neutral-500 dark:text-neutral-400">
+          {action}
+        </div>
+      )}
+    </div>
     <div className="mt-5">{children}</div>
   </section>
 );
@@ -162,7 +151,7 @@ export const SiteFooter = ({
           );
         })}
     </div>
-    <p className="mt-6 text-sm text-neutral-400 dark:text-neutral-500">
+    <p className="mt-6 text-sm text-neutral-500 dark:text-neutral-400">
       Tallinn, Estonia · <LocalTime /> local
     </p>
   </footer>
