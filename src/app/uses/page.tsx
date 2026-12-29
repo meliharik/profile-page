@@ -1,18 +1,12 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Uses',
   description:
     'The tools, languages and services Melih Arık uses to build mobile apps, backends and developer tools.',
-  alternates: { canonical: 'https://meliharik.dev/uses' },
-  openGraph: {
-    title: 'Uses - Melih Arık',
-    description:
-      'The tools, languages and services Melih Arık uses to build mobile apps, backends and developer tools.',
-    url: 'https://meliharik.dev/uses',
-  },
-};
+  path: '/uses',
+});
 
 const stagger = (n: number) => ({ '--stagger': n } as React.CSSProperties);
 
@@ -34,14 +28,15 @@ const groups: { title: string; items: { name: string; note: string; url?: string
       { name: 'Swift and SwiftUI', note: 'everything native on iOS and macOS' },
       { name: 'Xcode', note: 'the only editor I use for Apple platforms' },
       { name: 'Flutter and Dart', note: 'cross-platform work, and most of what I shipped as an indie' },
-      { name: 'Kotlin', note: 'native Android' },
+      { name: 'Kotlin', note: 'native Android, with Jetpack Compose' },
       { name: 'React Native', note: 'when a project is already in the JS ecosystem' },
     ],
   },
   {
     title: 'Web',
     items: [
-      { name: 'Next.js', note: 'this site, savemyposts.com and ripstop.dev', url: 'https://nextjs.org' },
+      { name: 'Next.js', note: 'this site, savemyposts.com, ripstop.dev and the Lift site', url: 'https://nextjs.org' },
+      { name: 'SvelteKit', note: 'hetku.com and the Questlock site', url: 'https://svelte.dev' },
       { name: 'TypeScript', note: 'everywhere on the web side' },
       { name: 'Tailwind CSS', note: 'styling without leaving the markup', url: 'https://tailwindcss.com' },
     ],
@@ -50,10 +45,11 @@ const groups: { title: string; items: { name: string; note: string; url?: string
     title: 'Backend',
     items: [
       { name: 'NestJS', note: 'the SaveMyPosts gateway' },
+      { name: 'Hono', note: 'the Ringo and Questlock backends', url: 'https://hono.dev' },
       { name: 'Spring Boot', note: 'the geo-fencing engine, with PostGIS and Redis' },
       { name: 'Go', note: 'smaller services that need to stay fast and boring' },
       { name: 'Python', note: 'data analysis and one-off scripts' },
-      { name: 'Firebase', note: 'auth and realtime data when speed matters more than control' },
+      { name: 'Firebase', note: 'auth and realtime data when speed matters more than control, like the live map in Hetku' },
     ],
   },
   {
@@ -81,7 +77,7 @@ export default function Uses() {
       <div className="animate-enter" style={stagger(0)}>
         <Link
           href="/"
-          className="text-sm text-neutral-400 transition-colors hover:text-neutral-800 dark:text-neutral-500 dark:hover:text-neutral-200"
+          className="text-sm text-neutral-500 transition-colors hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200"
         >
           ← Melih Arık
         </Link>
@@ -100,7 +96,7 @@ export default function Uses() {
           className="animate-enter mt-14"
           style={stagger(i + 1)}
         >
-          <h2 className="text-xs font-medium uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+          <h2 className="text-xs font-medium uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
             {group.title}
           </h2>
           <div className="mt-5 space-y-3">
@@ -123,12 +119,12 @@ export default function Uses() {
       ))}
 
       <footer
-        className="animate-enter mt-20 border-t border-neutral-200/70 pt-8 text-sm text-neutral-400 dark:border-neutral-800 dark:text-neutral-500"
+        className="animate-enter mt-20 border-t border-neutral-200/70 pt-8 text-sm text-neutral-500 dark:border-neutral-800 dark:text-neutral-400"
         style={stagger(groups.length + 1)}
       >
         Inspired by{' '}
         <A href="https://uses.tech">uses.tech</A>. Ask me about any of these on{' '}
-        <A href="https://twitter.com/melihify">X</A>.
+        <A href="https://x.com/melihify">X</A>.
       </footer>
     </main>
   );

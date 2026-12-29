@@ -335,7 +335,7 @@ export default async function PitchPage({ params }: Params) {
           </details>
         )}
 
-        {!showcase && <SiteFooter index={7} showUses={false} />}
+        {!showcase && <SiteFooter index={7} siteLinks={false} />}
       </div>
     </main>
   );

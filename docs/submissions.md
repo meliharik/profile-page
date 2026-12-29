@@ -32,8 +32,8 @@ meliharik.dev is the personal site of Melih Arık, a software engineer based in
 Tallinn, Estonia. The design is deliberately quiet: a single narrow column,
 no decoration, and typography doing all the work. It ships as fully static
 pages with a light and dark theme, a manual toggle, and subtle entrance
-motion. Content covers his work at Omniva, side projects like Ripstop and
-SaveMyPosts, conference talks and open-source contributions.
+motion. Content covers his work at Omniva, his own apps like Hetku, Ringo and
+Questlock, conference talks and open-source contributions.
 
 ## Where to submit
 
@@ -62,5 +62,5 @@ Already done:
 
 - developer-portfolios — merged
 - portfolio-ideas — merged
-- awesome-uses (uses.tech) — PR open
-- awesome-portfolio-websites — PR open
+- awesome-uses (uses.tech) — merged
+- awesome-portfolio-websites — merged
