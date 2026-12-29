@@ -9,9 +9,11 @@ import {
   tripsByKm,
   tripsByMinutes,
 } from '@/lib/data/tartu';
+import { allProjects } from '@/lib/data/projects';
 import { PERSON_ID, SITE_UPDATED, SITE_URL } from '@/lib/data/site';
 import { pageMetadata } from '@/lib/metadata';
-import { A, Section, SiteFooter, stagger } from '@/components/site';
+import { A, Section, SectionTitle, SiteFooter, stagger } from '@/components/site';
+import { Neighbours } from '@/components/project-page';
 import { Bars, Columns, Numbers, Stats, TartuMap } from '@/components/tartu';
 import { TrackClicks } from '@/components/TrackClicks';
 
@@ -27,7 +29,18 @@ const gallery = 'https://meliharik.github.io/tartu-bike-analysis/';
 const dataset = 'https://andmed.eesti.ee/datasets/tartu-linnavalitsuse-andmekogud-rattaringlus';
 const project = 'Tartu Smart Bike analysis';
 
-export const metadata = pageMetadata({ title, description, path });
+export const metadata = pageMetadata({
+  title,
+  description,
+  path,
+  // Drawn by opengraph-image.tsx in this folder.
+  image: { url: `${path}/opengraph-image`, alt: `${title}, by Melih Arık` },
+});
+
+// The projects listed before and after this one on /projects.
+const at = allProjects.findIndex((item) => item.slug === 'tartu-smart-bike');
+const previous = allProjects[(at - 1 + allProjects.length) % allProjects.length];
+const next = allProjects[(at + 1) % allProjects.length];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -398,7 +411,14 @@ export default function TartuSmartBike() {
         </Section>
       </Suspense>
 
-      <SiteFooter index={8} />
+      <section className="animate-enter mt-20" style={stagger(8)}>
+        <SectionTitle>More projects</SectionTitle>
+        <div className="mt-5">
+          <Neighbours previous={previous} next={next} />
+        </div>
+      </section>
+
+      <SiteFooter index={9} />
     </main>
   );
 }

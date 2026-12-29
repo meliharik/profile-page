@@ -20,13 +20,17 @@ export const pageMetadata = ({
   title,
   description,
   path,
+  image,
 }: {
   title: string;
   description: string;
   path: `/${string}`;
+  /** A share card of the page's own, in place of the site's. */
+  image?: { url: string; alt: string };
 }): Metadata => {
   const url = `${SITE_URL}${path}`;
   const fullTitle = `${title} - Melih Arık`;
+  const card = image ? { ...shareImage, ...image } : shareImage;
   return {
     title,
     description,
@@ -38,14 +42,14 @@ export const pageMetadata = ({
       title: fullTitle,
       description,
       url,
-      images: [shareImage],
+      images: [card],
     },
     twitter: {
       card: 'summary_large_image',
       creator: '@melihify',
       title: fullTitle,
       description,
-      images: [shareImage],
+      images: [card],
     },
   };
 };

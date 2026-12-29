@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { experienceData } from '@/lib/data/experience';
 import {
   allProjects,
-  appShelf,
   openSource,
+  pagePath,
   projects,
   webProjects,
 } from '@/lib/data/projects';
@@ -13,7 +13,7 @@ import { contributions, mergedTotal, mergedUrl } from '@/lib/data/contributions'
 import { presentationsData } from '@/lib/data/presentations';
 import { BLOG_URL, PERSON_ID, SITE_UPDATED, SITE_URL, profiles } from '@/lib/data/site';
 import { A, Section, SiteFooter, stagger } from '@/components/site';
-import { AppShelf, ContributionChips, ProjectCard } from '@/components/projects';
+import { ContributionChips, ProjectCard } from '@/components/projects';
 import { Portrait } from '@/components/Portrait';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { TrackClicks } from '@/components/TrackClicks';
@@ -71,8 +71,11 @@ const years = (period: string) => {
 const formatDate = (date: string) =>
   new Date(date).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 
-const projectUrl = (title: string) =>
-  projects.find((project) => project.title === title)?.url ?? '/projects';
+// A project named in the text opens its page on this site.
+const projectUrl = (title: string) => {
+  const project = allProjects.find((item) => item.title === title);
+  return project ? pagePath(project) : '/projects';
+};
 
 // Everything /projects lists.
 const projectCount = allProjects.length;
@@ -218,17 +221,11 @@ export default async function Home() {
           Building apps in Tallinn, Estonia.{' '}
           30+ shipped to the <A href={profiles.appStore}>App Store</A> and{' '}
           <A href={profiles.googlePlay}>Google Play</A>, most recently{' '}
-          <A href={projectUrl('Questlock')} project="Questlock">
-            Questlock
-          </A>
+          <A href={projectUrl('Questlock')}>Questlock</A>
           ,{' '}
-          <A href={projectUrl('Ringo')} project="Ringo">
-            Ringo
-          </A>{' '}
+          <A href={projectUrl('Ringo')}>Ringo</A>{' '}
           and{' '}
-          <A href={projectUrl('Hetku')} project="Hetku">
-            Hetku
-          </A>
+          <A href={projectUrl('Hetku')}>Hetku</A>
           , a live transit map for more than 70 cities.
         </p>
         <p>
@@ -277,18 +274,11 @@ export default async function Home() {
           ))}
         </div>
 
-        <p className="mb-4 mt-9 text-sm text-neutral-500 dark:text-neutral-400">
-          Also on the App Store
-        </p>
-        <AppShelf apps={appShelf} />
-
         <p className="mt-8 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
           On the web:{' '}
           {webProjects.map((project, i, all) => (
             <span key={project.title}>
-              <A href={project.url} project={project.title}>
-                {project.title}
-              </A>
+              <A href={pagePath(project)}>{project.title}</A>
               {i < all.length - 1 ? ' and ' : '. '}
             </span>
           ))}

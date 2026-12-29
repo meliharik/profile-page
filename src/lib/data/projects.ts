@@ -9,11 +9,15 @@ export interface ProjectLink {
 
 export interface Project {
   title: string;
+  /** Its page on this site is /projects/<slug>. */
+  slug: string;
+  /** On the App Store: its page shows the store's screenshots, version and rating. */
+  appStoreId?: number;
   /** One short line that says what it is. This is what the cards show. */
   tagline: string;
   /** The full sentence, for the structured data and /llms.txt. */
   description: string;
-  /** Where the title links to. A page of this site is written in full too. */
+  /** Where it lives outside this site: its website, store page or repository. */
   url: string;
   /** What to call that link when "Website" is not right, as in "Live gallery". */
   urlLabel?: string;
@@ -36,22 +40,7 @@ export interface Project {
   stars?: number;
 }
 
-export type Glyph =
-  | 'bike'
-  | 'plug'
-  | 'cluster'
-  | 'fence'
-  | 'lock'
-  | 'bars'
-  | 'layers'
-  | 'puzzle';
-
-/** An app on the shelf of the home page: name and icon only. */
-export interface SmallApp {
-  title: string;
-  url: string;
-  icon: string;
-}
+export type Glyph = 'bike' | 'plug' | 'cluster' | 'fence' | 'lock' | 'bars' | 'layers' | 'puzzle';
 
 const icon = (name: string) => `/projects/icons/${name}.png`;
 
@@ -67,6 +56,8 @@ const website = (url: string): ProjectLink => ({ label: 'Website', url });
 export const projects: Project[] = [
   {
     title: 'Hetku',
+    slug: 'hetku',
+    appStoreId: 6831986408,
     tagline: 'Every bus, tram and train in 70+ cities, moving live on one map.',
     description:
       'Every bus, tram and train in more than 70 cities across the Baltics, Finland and the Netherlands, moving live on one map. Native Kotlin and SwiftUI apps, a SvelteKit web app and a Firebase backend.',
@@ -86,6 +77,8 @@ export const projects: Project[] = [
   },
   {
     title: 'Ringo',
+    slug: 'ringo',
+    appStoreId: 6842059163,
     tagline: 'Budget app that logs every Apple Pay payment the moment you tap.',
     description:
       'Budget app that logs every Apple Pay payment the moment you tap, with no bank login. SwiftUI app and widget, a Hono gateway and a store page in 50 languages.',
@@ -99,6 +92,8 @@ export const projects: Project[] = [
   },
   {
     title: 'Questlock',
+    slug: 'questlock',
+    appStoreId: 6846361959,
     tagline: "Locks TikTok and Instagram until the day's quests are done.",
     description:
       "Habit app that locks TikTok, Instagram and games through Screen Time until the day's quests are done. SwiftUI with Screen Time extensions and widgets, and a Hono and Postgres backend.",
@@ -112,6 +107,8 @@ export const projects: Project[] = [
   },
   {
     title: 'Lift',
+    slug: 'lift',
+    appStoreId: 6767822523,
     tagline: 'Gym workout tracker with 1,300+ exercises and an Apple Watch app.',
     description:
       'Gym workout tracker with 1,300+ exercises, 30 programs and an Apple Watch app. SwiftUI with Live Activities, an Express backend and a Next.js site.',
@@ -125,6 +122,8 @@ export const projects: Project[] = [
   },
   {
     title: 'SaveMyPosts',
+    slug: 'savemyposts',
+    appStoreId: 6797859590,
     tagline: 'Every save from Instagram, TikTok and Pinterest, sorted by AI.',
     description:
       'Every Instagram, TikTok and Pinterest save in one place, sorted by AI. Native iOS app with a share extension and a NestJS gateway.',
@@ -138,6 +137,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Ripstop',
+    slug: 'ripstop',
     tagline: 'Remote config for apps: force an update with no store review.',
     description:
       'Remote config for shipped apps. Force updates and maintenance mode without a store review, with SDKs for Swift, Kotlin, Flutter, React Native and the web.',
@@ -157,6 +157,8 @@ export const projects: Project[] = [
 export const apps: Project[] = [
   {
     title: 'Beatzy',
+    slug: 'beatzy',
+    appStoreId: 6742488919,
     tagline: 'Turns an idea into an original song, beat or lyrics with AI.',
     description: 'AI music generator, built with SwiftUI and a Node.js backend.',
     url: 'https://apps.apple.com/us/app/beatzy-ai-music-generator/id6742488919',
@@ -169,6 +171,8 @@ export const apps: Project[] = [
   },
   {
     title: 'Smart CV',
+    slug: 'smart-cv',
+    appStoreId: 6529535628,
     tagline: 'Resume builder with 12 templates, AI cover letters and PDF export.',
     description:
       'Resume builder with 12 templates, AI cover letters and PDF export, plus a free ATS checker on the web.',
@@ -184,6 +188,8 @@ export const apps: Project[] = [
   },
   {
     title: 'SumTube',
+    slug: 'sumtube',
+    appStoreId: 6740346388,
     tagline: "Turns a video's captions into a short, medium or detailed summary.",
     description:
       "Reads a video's captions and writes a short, medium or detailed summary in nine languages.",
@@ -196,6 +202,8 @@ export const apps: Project[] = [
   },
   {
     title: 'DreamSpace',
+    slug: 'dreamspace',
+    appStoreId: 6741022190,
     tagline: 'Photograph a room, describe a style and AI redesigns it.',
     description: 'Photograph a room, describe a style and get it redesigned by AI.',
     url: 'https://dreamspace.meliharik.dev',
@@ -210,6 +218,7 @@ export const apps: Project[] = [
 export const webProjects: Project[] = [
   {
     title: 'Misbo',
+    slug: 'misbo',
     tagline: '16,900+ LEGO sets since 1949, each with a rarity score, 1,400 in 3D.',
     description:
       'LEGO set database: 16,900+ sets since 1949 and their minifigures, a rarity score for every set and more than 1,400 of them in 3D.',
@@ -222,6 +231,7 @@ export const webProjects: Project[] = [
   },
   {
     title: 'RightOfWay',
+    slug: 'rightofway',
     tagline: 'Free practice for the written driving test, with animated road scenes.',
     description:
       'Free practice for the written driving test in the US, Canada, Great Britain and Australia, with animated road scenes and every answer traced to the official handbook.',
@@ -240,26 +250,25 @@ const github = (repo: string) => `https://github.com/meliharik/${repo}`;
 export const openSource: Project[] = [
   {
     title: 'Tartu Smart Bike analysis',
-    tagline: "How Tartu rides its smart bikes, from 19,300 trips and 1.5 million GPS points.",
+    slug: 'tartu-smart-bike',
+    tagline: 'How Tartu rides its smart bikes, from 19,300 trips and 1.5 million GPS points.',
     description:
       "Mobility analysis of Tartu's smart bike share from 19,300 trips and 1.5 million GPS points: maps, a station network graph, usage and route clustering, anomaly detection and a demand forecast, in Python.",
-    url: `${SITE_URL}/projects/tartu-smart-bike`,
-    urlLabel: 'The analysis',
+    url: 'https://meliharik.github.io/tartu-bike-analysis/',
+    urlLabel: 'Figures',
     year: 2025,
     platforms: 'Python',
     stack: ['pandas', 'scikit-learn', 'NetworkX', 'Folium'],
-    links: [
-      { label: 'Figures', url: 'https://meliharik.github.io/tartu-bike-analysis/' },
-      { label: 'GitHub', url: github('tartu-bike-analysis') },
-    ],
+    links: [{ label: 'GitHub', url: github('tartu-bike-analysis') }],
     glyph: 'bike',
     accent: '#3b82f6',
   },
   {
     title: 'Portman',
-    tagline: 'Menu bar app that shows what is listening on every port, and stops it.',
+    slug: 'portman',
+    tagline: 'Menu bar app that lists the ports your processes listen on, and stops them.',
     description:
-      'Native macOS menu bar app to see what is listening on every port and stop it. Installed with Homebrew.',
+      'Native macOS menu bar app that lists the TCP ports your own processes are listening on and stops the process behind one with a click. Installed with Homebrew.',
     url: github('portman'),
     year: 2026,
     platforms: 'macOS',
@@ -269,9 +278,10 @@ export const openSource: Project[] = [
   },
   {
     title: 'edge-llm-cluster',
-    tagline: 'Runs one LLM across the phones, tablets and laptops on your Wi-Fi.',
+    slug: 'edge-llm-cluster',
+    tagline: 'Splits one LLM across the devices on your Wi-Fi, layer by layer. Early work.',
     description:
-      'Runs one LLM across the phones, tablets and laptops on your Wi-Fi by splitting its layers between them. Swift and MLX, fully offline, with an open wire protocol and a live web dashboard.',
+      'Splits the layers of one LLM across the devices on a Wi-Fi network, so a model too big for one of them can run. Swift and MLX, with an open wire protocol and a live web dashboard. Early work: a Mac coordinator and a Mac worker so far.',
     url: github('edge-llm-cluster'),
     year: 2026,
     platforms: 'Swift',
@@ -281,6 +291,7 @@ export const openSource: Project[] = [
   },
   {
     title: 'Geo-fencing engine',
+    slug: 'geo-fencing-engine',
     tagline: 'Checks scooter GPS streams against zones in real time.',
     description:
       'Spring Boot, PostGIS and Redis service that checks scooter GPS streams against zones in real time.',
@@ -294,21 +305,23 @@ export const openSource: Project[] = [
   },
   {
     title: 'Encrypted messaging app',
-    tagline: 'Chat app where keys stay on the device and the server sees ciphertext.',
+    slug: 'encrypted-messaging',
+    tagline: 'Flutter chat app that encrypts every message with RSA keys made on the phone.',
     description:
-      'Flutter chat app with end-to-end encryption: keys are made on the device and the server only ever sees ciphertext.',
+      'Flutter chat app that encrypts every message with an RSA key pair made on the phone; the private key stays on the device. A two-person graduation project at Bursa Uludağ University.',
     url: github('end2end_messaging'),
     year: 2023,
     platforms: 'Flutter',
-    stack: ['Flutter', 'RSA', 'AES'],
+    stack: ['Flutter', 'RSA', 'Firebase'],
     glyph: 'lock',
     accent: '#f59e0b',
   },
   {
     title: 'Ripstop SDKs',
+    slug: 'ripstop-sdks',
     tagline: 'The client libraries of Ripstop, one for each platform an app ships on.',
     description:
-      'Client SDKs for Ripstop in Swift, Kotlin, Flutter, React Native and TypeScript: required updates, update nudges, maintenance mode and remote config.',
+      'Open source client SDKs for Ripstop in Swift, Kotlin, Flutter, React Native and TypeScript: required updates, update nudges, maintenance mode and remote config, from a signed payload that is verified on the device.',
     url: 'https://github.com/ripstop-dev',
     year: 2026,
     platforms: 'SDK',
@@ -318,9 +331,10 @@ export const openSource: Project[] = [
   },
   {
     title: 'Twitter Wrapped',
-    tagline: 'Your year on X as shareable stats, worked out in the browser.',
+    slug: 'twitter-wrapped',
+    tagline: 'Your year on X as a short story of stats and a picture to share.',
     description:
-      'Your year on X as shareable stats, worked out in the browser from your own data. React app and a Chrome extension.',
+      'A year in review for your own X account: a Chrome extension reads your profile timeline and a React app turns it into slides and a picture to share. Built for 2025, and it runs locally.',
     url: github('twitter-wrapped'),
     year: 2025,
     platforms: 'Web',
@@ -330,21 +344,23 @@ export const openSource: Project[] = [
   },
   {
     title: 'Flutter clean MVVM starter',
-    tagline: 'Flutter boilerplate with Clean Architecture, MVVM, DI and CI set up.',
+    slug: 'flutter-clean-mvvm-starter',
+    tagline: 'Flutter starter with Clean Architecture, MVVM and a worked auth example.',
     description:
-      'Flutter boilerplate with Clean Architecture, MVVM, dependency injection, theming and CI set up from the first commit.',
+      'Flutter starter project that lays out Clean Architecture with MVVM in a feature-first structure, with one worked example: an auth module built on Riverpod, Dio, GetIt and Freezed.',
     url: github('flutter-clean-mvvm-starter'),
     year: 2025,
     platforms: 'Flutter',
-    stack: ['Flutter', 'Dart'],
+    stack: ['Flutter', 'Riverpod', 'Dio', 'GetIt'],
     glyph: 'layers',
     accent: '#38bdf8',
   },
   {
     title: 'Flutter Chrome extensions',
-    tagline: 'A minimal starter and a live crypto price tracker, built with Flutter web.',
+    slug: 'flutter-chrome-extensions',
+    tagline: 'A minimal starter and a crypto price tracker, built with Flutter web.',
     description:
-      'Chrome extensions built with Flutter web: a minimal starter and a live crypto price tracker.',
+      'Two Chrome extensions built with Flutter web on Manifest V3: a minimal starter and a crypto price tracker.',
     url: github('chrome-extension'),
     year: 2022,
     platforms: 'Flutter',
@@ -358,9 +374,6 @@ export const openSource: Project[] = [
 /** Every project with a description, in the order /projects and llms.txt list them. */
 export const allProjects: Project[] = [...projects, ...apps, ...webProjects, ...openSource];
 
-/** The apps that sit under the six cards on the home page, as icons. */
-export const appShelf: SmallApp[] = apps.map(({ title, url, icon: picture }) => ({
-  title,
-  url,
-  icon: picture ?? '',
-}));
+/** The address of a project's page on this site. */
+export const pagePath = (project: Project) => `/projects/${project.slug}`;
+export const pageUrl = (project: Project) => `${SITE_URL}${pagePath(project)}`;

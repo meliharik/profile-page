@@ -5,7 +5,7 @@ export const PERSON_ID = `${SITE_URL}/#person`;
 
 // The day the content last changed. Bump it with every content edit: the
 // sitemap and the structured data report it to search engines.
-export const SITE_UPDATED = '2026-12-28';
+export const SITE_UPDATED = '2026-12-29';
 
 export const profiles = {
   github: 'https://github.com/meliharik',

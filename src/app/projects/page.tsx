@@ -3,15 +3,17 @@ import {
   allProjects,
   apps,
   openSource,
+  pageUrl,
   projects,
   webProjects,
   type Project,
 } from '@/lib/data/projects';
+import { storeFacts, type StoreFacts } from '@/lib/data/store';
 import { contributions, mergedTotal } from '@/lib/data/contributions';
 import { PERSON_ID, SITE_UPDATED, SITE_URL, profiles } from '@/lib/data/site';
 import { pageMetadata } from '@/lib/metadata';
 import { A, Section, SiteFooter, stagger } from '@/components/site';
-import { ContributionChips, ProjectCard } from '@/components/projects';
+import { ContributionChips, ProjectTile } from '@/components/projects';
 import { TrackClicks } from '@/components/TrackClicks';
 
 const url = `${SITE_URL}/projects`;
@@ -59,7 +61,8 @@ const jsonLd = {
     '@type': 'CreativeWork',
     name: project.title,
     description: project.description,
-    url: project.url,
+    url: pageUrl(project),
+    sameAs: project.url,
     creator: { '@id': PERSON_ID },
   })),
 };
@@ -73,15 +76,26 @@ const kinds = [
   { id: 'open-source', label: 'Open source', count: openSource.length },
 ];
 
-const Cards = ({ items }: { items: Project[] }) => (
-  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+const Cards = ({
+  items,
+  store,
+}: {
+  items: Project[];
+  store: Record<number, StoreFacts>;
+}) => (
+  <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2">
     {items.map((project) => (
-      <ProjectCard key={project.title} project={project} detail />
+      <ProjectTile
+        key={project.title}
+        project={project}
+        shots={project.appStoreId ? store[project.appStoreId]?.shots : undefined}
+      />
     ))}
   </div>
 );
 
-export default function Projects() {
+export default async function Projects() {
+  const store = await storeFacts();
   return (
     <main className="projects mx-auto max-w-5xl px-6 py-24 sm:py-32">
       <script
@@ -98,10 +112,10 @@ export default function Projects() {
         >
           ← Melih Arık
         </Link>
-        <h1 className="mt-6 text-2xl font-medium tracking-tight text-neutral-900 dark:text-neutral-100">
+        <h1 className="mt-10 text-4xl font-medium tracking-tight text-neutral-900 dark:text-neutral-50 sm:text-5xl">
           Projects
         </h1>
-        <p className="mt-3 max-w-xl leading-relaxed text-neutral-600 dark:text-neutral-400">
+        <p className="mt-4 max-w-xl text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
           The work I would show first: apps I am still building, a few things
           on the web, and open source. Every other app of mine is on my{' '}
           <A href={profiles.appStore}>App Store</A> and{' '}
@@ -132,11 +146,11 @@ export default function Projects() {
       </div>
 
       <Section title="Apps" index={1} id="apps" kind="apps" action={appList.length}>
-        <Cards items={appList} />
+        <Cards items={appList} store={store} />
       </Section>
 
       <Section title="Web and tools" index={2} id="web" kind="web" action={webList.length}>
-        <Cards items={webList} />
+        <Cards items={webList} store={store} />
       </Section>
 
       <Section
@@ -146,7 +160,7 @@ export default function Projects() {
         kind="open-source"
         action={openSource.length}
       >
-        <Cards items={openSource} />
+        <Cards items={openSource} store={store} />
         <p className="mb-3 mt-8 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
           Plus {mergedTotal} pull requests merged into {contributions.length} projects
           of other people:

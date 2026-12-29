@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { allProjects, pageUrl } from '@/lib/data/projects';
 import { SITE_UPDATED, SITE_URL } from '@/lib/data/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,12 +12,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
-    {
-      url: `${SITE_URL}/projects/tartu-smart-bike`,
+    // One page for each project.
+    ...allProjects.map((project) => ({
+      url: pageUrl(project),
       lastModified,
-      changeFrequency: 'yearly',
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
-    },
+    })),
     {
       url: `${SITE_URL}/uses`,
       lastModified,

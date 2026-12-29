@@ -7,6 +7,7 @@ import { presentationsData } from '@/lib/data/presentations';
 import {
   apps,
   openSource,
+  pageUrl,
   projects,
   webProjects,
   type Project,
@@ -15,8 +16,22 @@ import { BLOG_URL, SITE_UPDATED, SITE_URL, profiles } from '@/lib/data/site';
 
 export const dynamic = 'force-static';
 
+const place = (url: string) =>
+  url.includes('apps.apple.com')
+    ? 'App Store'
+    : url.includes('play.google.com')
+      ? 'Google Play'
+      : url.includes('github.com')
+        ? 'GitHub'
+        : 'Website';
+
+// The name links to the project's page on this site; the places it lives at
+// follow the description.
 const entry = (project: Project) => {
-  const links = (project.links ?? [])
+  const links = [
+    { label: project.urlLabel ?? place(project.url), url: project.url },
+    ...(project.links ?? []),
+  ]
     .map((link) => `[${link.label}](${link.url})`)
     .join(', ');
   const note = !project.badge
@@ -24,7 +39,7 @@ const entry = (project: Project) => {
     : project.badge.type === 'waitlist'
       ? ' Waitlist open.'
       : ` ${project.badge.text}.`;
-  return `- [${project.title}](${project.url}) (${project.platforms}, ${project.year}): ${project.description}${note}${links ? ` ${links}` : ''}`;
+  return `- [${project.title}](${pageUrl(project)}) (${project.platforms}, ${project.year}): ${project.description}${note} ${links}`;
 };
 
 export function GET() {
@@ -82,7 +97,7 @@ ${presentationsData.map((talk) => `- "${talk.title}", ${talk.event} (${talk.date
 ## Pages
 
 - [Home](${SITE_URL}): who I am, experience, selected projects, talks, writing
-- [Projects](${SITE_URL}/projects): the apps, web products and open-source projects I would show first
+- [Projects](${SITE_URL}/projects): the apps, web products and open-source projects I would show first. Each one has its own page, linked from its name above, with what it does, its facts and where to get it
 - [How Tartu rides its smart bikes](${SITE_URL}/projects/tartu-smart-bike): four days of Tartu's bike share in July 2019 (19,307 trips, 515 bikes, 72 stations), with a map, the hours, trip lengths, electric against regular bikes, the busiest stations and routes, and what the data cannot say
 - [Uses](${SITE_URL}/uses): the tools, languages and services I build with
 - [Blog](${BLOG_URL}): writing on mobile development, developer tools and side projects
