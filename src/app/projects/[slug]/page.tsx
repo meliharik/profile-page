@@ -232,7 +232,7 @@ export default async function ProjectPage({ params }: Props) {
               )}
             </section>
 
-            <Block title="What it does" index={3}>
+            <Block title={detail.highlightsTitle ?? 'What it does'} index={3}>
               <Highlights items={detail.highlights} />
             </Block>
 

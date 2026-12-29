@@ -268,7 +268,7 @@ const Cover = ({ project, shots }: { project: Project; shots?: string[] }) => {
     );
   } else if (picture) {
     art = (
-      <Window className="cover-rise absolute left-[9%] top-[13%] w-[112%]">
+      <Window dark={picture.dark} className="cover-rise absolute left-[9%] top-[13%] w-[112%]">
         <Image
           src={picture.src}
           width={picture.width}

@@ -1,6 +1,6 @@
 // What a project's own page says, beyond the one line of its card: what it
 // is, what it does, a few figures and pictures. One entry for each slug in
-// projects.ts, except the bike analysis, which has a page written by hand.
+// projects.ts, except the Tartu bike analysis, which has a page written by hand.
 //
 // Every claim here was read off the product's own store page, site or README
 // in December 2026. Prices are left out on purpose: they differ by country
@@ -14,6 +14,8 @@ export interface Picture {
   alt: string;
   /** A line under the picture, where it needs a word of explanation. */
   caption?: string;
+  /** The picture is dark in both themes, so its window is drawn dark too. */
+  dark?: boolean;
 }
 
 export interface Detail {
@@ -23,6 +25,8 @@ export interface Detail {
   about: string[];
   /** What it does, each a short title and one sentence. */
   highlights: { title: string; text: string }[];
+  /** The heading above them, where "What it does" does not fit: an analysis has findings. */
+  highlightsTitle?: string;
   /** A few figures, at most four. */
   numbers?: { value: string; label: string }[];
   /** The site or the tool in pictures, for projects that are not on the App Store. */
@@ -533,6 +537,75 @@ export const details: Record<string, Detail> = {
     ],
     facts: [['Price', 'Free on the web, no sign up']],
     note: 'RightOfWay is an independent study tool and is not affiliated with any government agency.',
+  },
+
+  'nordic-bikes': {
+    kind: 'City bike analysis',
+    about: [
+      'Nordic bikes follows 41 million city bike rides in Oslo, Bergen, Trondheim, Helsinki and Tartu. Every city is cleaned the same way and asked the same questions, so the answers can stand side by side.',
+      "It also holds one experiment for my master's thesis at the University of Tartu: does a model that knows the streets forecast bike demand better? For stands with a history the answer is no. Streets decide where people ride, not how tomorrow differs from today.",
+      'The work is one Python package, bikelab, that takes a city from its published files to its page. Norway, Helsinki and Tartu each have a project and a page of their own.',
+    ],
+    highlightsTitle: 'What came out',
+    highlights: [
+      {
+        title: 'Four cities, one thermometer',
+        text: 'From 15 degrees down to 5, Oslo, Bergen, Trondheim and Helsinki each lose between 25 and 30 percent of their rides.',
+      },
+      {
+        title: 'In every city the lane wins',
+        text: 'At the same distance, a route with cycling infrastructure all the way draws between 26 percent (Trondheim) and 102 percent (Helsinki) more rides than one without.',
+      },
+      {
+        title: 'The past already knows the street',
+        text: 'For stands with a history neither graph matters: they change the squared error by less than 0.4 percent in Oslo, Bergen, Trondheim and Helsinki.',
+      },
+      {
+        title: 'An attempt to break the result',
+        text: "I erased 20 percent of Bergen's rides by a rule that only streets explain. A network that has never seen a street found 85 percent of the rule on its own.",
+      },
+      {
+        title: 'The best model for Tartu has never been there',
+        text: 'One month is too short to train on. A network trained on the four other cities explains 59 percent of the change in Tartu, the plain habit of a stand 56.',
+      },
+      {
+        title: 'Scored on weeks it has not seen',
+        text: 'Everything is scored on the last five weeks of each city, the last week in Tartu, next to plain rules, boosted trees and two placebos.',
+      },
+    ],
+    numbers: [
+      { value: '41 million', label: 'rides' },
+      { value: '5', label: 'cities' },
+      { value: '23.9 million', label: 'of the rides are from Helsinki' },
+      { value: '17.2 million', label: 'from Oslo, Bergen and Trondheim' },
+    ],
+    pictures: [
+      {
+        src: '/projects/shots/nordic-bikes-1.webp',
+        width: 1360,
+        height: 680,
+        dark: true,
+        alt: 'Line chart for Oslo, Bergen, Trondheim and Helsinki: rides on a day of a given temperature, compared with a day of 15 degrees. The four lines run close together, and at 5 degrees each city has 25 to 30 percent fewer rides.',
+        caption:
+          "Rides by the temperature of the day, drawn from the project's own results. The four cities fall along almost the same line.",
+      },
+    ],
+    code: {
+      title: 'zsh',
+      lines: [
+        '# Trondheim, from the published files to its numbers',
+        '$ git clone https://github.com/meliharik/nordic-bikes && cd nordic-bikes',
+        '$ pip install -e ".[learn,pages]"',
+        '$ python -m bikelab.sources norway data',
+        '$ python -m bikelab.run trondheim --data data --context context --out results',
+      ],
+    },
+    facts: [
+      ['Cities', 'Oslo, Bergen, Trondheim, Helsinki, Tartu'],
+      ['Requires', 'Python 3.11 or later'],
+      ['Licence', 'MIT, for the code'],
+    ],
+    note: 'Rides in the chart: Oslo, Bergen and Trondheim Bysykkel (NLOD 2.0), Helsinki Region Transport and City Bike Finland (CC BY 4.0). Weather: Open Meteo (CC BY 4.0).',
   },
 
   portman: {

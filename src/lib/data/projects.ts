@@ -40,7 +40,8 @@ export interface Project {
   stars?: number;
 }
 
-export type Glyph = 'bike' | 'plug' | 'cluster' | 'fence' | 'lock' | 'bars' | 'layers' | 'puzzle';
+export type Glyph =
+  'route' | 'bike' | 'plug' | 'cluster' | 'fence' | 'lock' | 'bars' | 'layers' | 'puzzle';
 
 const icon = (name: string) => `/projects/icons/${name}.png`;
 
@@ -249,13 +250,34 @@ const github = (repo: string) => `https://github.com/meliharik/${repo}`;
 // Strongest first. The first four are shown as cards on the home page.
 export const openSource: Project[] = [
   {
+    title: 'Nordic bikes',
+    slug: 'nordic-bikes',
+    tagline:
+      '41 million city bike rides in five cities, and whether knowing the streets helps a forecast.',
+    description:
+      "41 million city bike rides in Oslo, Bergen, Trondheim, Helsinki and Tartu, cleaned the same way and asked the same questions, and one experiment for my master's thesis: does a model that knows the streets forecast bike demand better? A Python package and a page for every city.",
+    url: 'https://meliharik.github.io/nordic-bikes/',
+    urlLabel: 'Open the page',
+    year: 2026,
+    platforms: 'Python',
+    stack: ['pandas', 'statsmodels', 'LightGBM', 'PyTorch'],
+    links: [
+      { label: 'GitHub', url: github('nordic-bikes') },
+      { label: 'Norway', url: 'https://meliharik.github.io/norway-bike-analysis/' },
+      { label: 'Helsinki', url: 'https://meliharik.github.io/helsinki-bike-analysis/' },
+      { label: 'Tartu', url: 'https://meliharik.github.io/tartu-bike-analysis/' },
+    ],
+    glyph: 'route',
+    accent: '#0d9488',
+  },
+  {
     title: 'Tartu Smart Bike analysis',
     slug: 'tartu-smart-bike',
     tagline: 'How Tartu rides its smart bikes, from 19,300 trips and 1.5 million GPS points.',
     description:
-      "Mobility analysis of Tartu's smart bike share from 19,300 trips and 1.5 million GPS points: maps, a station network graph, usage and route clustering, anomaly detection and a demand forecast, in Python.",
+      "Mobility analysis of Tartu's smart bike share in Python. The first version covers four days, 19,300 trips and 1.5 million GPS points: maps, a station network graph, route clustering, anomaly detection and a demand forecast. The second follows all 137,047 rides of July 2019 and is part of Nordic bikes.",
     url: 'https://meliharik.github.io/tartu-bike-analysis/',
-    urlLabel: 'Figures',
+    urlLabel: 'The whole month',
     year: 2025,
     platforms: 'Python',
     stack: ['pandas', 'scikit-learn', 'NetworkX', 'Folium'],

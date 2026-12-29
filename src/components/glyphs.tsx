@@ -4,6 +4,13 @@ import type { Glyph } from '@/lib/data/projects';
 
 export const glyphs: Record<Glyph | 'code', React.ReactNode> = {
   code: <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />,
+  route: (
+    <>
+      <circle cx="6" cy="18.5" r="2.5" />
+      <circle cx="18" cy="5.5" r="2.5" />
+      <path d="M8.5 18.5H16A3.25 3.25 0 0 0 16 12H8a3.25 3.25 0 0 1 0-6.5h7.5" />
+    </>
+  ),
   bike: (
     <>
       <circle cx="5.5" cy="15.5" r="4" />
