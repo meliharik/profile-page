@@ -129,7 +129,7 @@ const jsonLd = {
       worksFor: {
         '@type': 'Organization',
         name: 'Omniva',
-        url: 'https://www.omniva.ee',
+        url: 'https://www.omniva.ee/en/',
       },
       alumniOf: [
         {

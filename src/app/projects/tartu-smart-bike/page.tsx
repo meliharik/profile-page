@@ -24,7 +24,10 @@ const description =
   "Four days of Tartu's bike share in July 2019: 19,307 trips, 515 bikes, 72 stations and 1.5 million GPS points, analysed in Python. When people ride, where, how far, and what the data cannot say.";
 
 const repo = 'https://github.com/meliharik/tartu-bike-analysis';
+// The project's own page. It now shows the second version, the whole month.
 const gallery = 'https://meliharik.github.io/tartu-bike-analysis/';
+// The scripts and the report behind the numbers on this page.
+const firstVersion = 'https://github.com/meliharik/tartu-bike-analysis/tree/v1-2025';
 // The city's open data behind the analysis. Its licence asks for this credit.
 const dataset = 'https://andmed.eesti.ee/datasets/tartu-linnavalitsuse-andmekogud-rattaringlus';
 const project = 'Tartu Smart Bike analysis';
@@ -127,8 +130,32 @@ const methods = [
   },
 ];
 
+// What the second version of the project found, in its own words.
+const wholeMonth = [
+  {
+    name: '137,047 rides in 31 days',
+    text: 'Each bike went out seven times a day. Trondheim, a city twice the size, needed all of 2023 for a similar number.',
+  },
+  {
+    name: 'More than a third of the rides were for the ride',
+    text: '37 percent took far longer than the way needed, twice as many as in Oslo, Bergen, Trondheim or Helsinki.',
+  },
+  {
+    name: 'The motor cancels the hill',
+    text: 'On a regular bike a two percent slope costs 23 percent more time than the way down. On an electric bike it costs nothing that can be measured.',
+  },
+  {
+    name: 'Riders pay ten percent extra for a calmer street',
+    text: 'A metre beside heavy traffic feels like 1.8 metres, a metre on a cycle path like 0.7.',
+  },
+  {
+    name: 'One night there was a stand called Metallica',
+    text: '178 bikes came to the concert of 18 July.',
+  },
+];
+
 const limits = [
-  'It is four days: two Thursdays and two Fridays, 18, 19, 25 and 26 July 2019. There is no weekend in it and no other season.',
+  'It is four days: two Thursdays and two Fridays, 18, 19, 25 and 26 July 2019. There is no weekend in it and no other season. The second version of the project covers the whole month.',
   'The data names bikes, not riders. So the clusters describe bikes, and nothing here says how many people ride or how often.',
   'No trip starts between 01:00 and 05:00, although bikes are returned in those hours.',
   `${totals.free}% of the trips cost nothing, so there is nothing to learn about prices.`,
@@ -162,12 +189,18 @@ export default function TartuSmartBike() {
           like in the data: every trip, and the GPS trace of every bike. I cleaned it and analysed
           it in Python with pandas, scikit-learn and NetworkX.
         </p>
+        <p className="mt-3 leading-relaxed text-neutral-600 dark:text-neutral-400">
+          The project has grown since. Its second version follows all 137,047 rides of the month,
+          11,921 of them street by street, and belongs to{' '}
+          <A href="/projects/nordic-bikes">Nordic bikes</A>. What it found is{' '}
+          <A href="#whole-month">further down</A>.
+        </p>
         <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
           <A href={repo} project={project} arrow>
             Code on GitHub
           </A>
           <A href={gallery} project={project} arrow>
-            The original figures
+            The whole month
           </A>
         </p>
         <div className="mt-10">
@@ -362,7 +395,7 @@ export default function TartuSmartBike() {
       </Suspense>
 
       <Suspense>
-        <Section title="The rest of the analysis" index={6}>
+        <Section title="The rest of the first analysis" index={6}>
           <dl className="space-y-5">
             {methods.map((method) => (
               <div key={method.name}>
@@ -376,13 +409,10 @@ export default function TartuSmartBike() {
             ))}
           </dl>
           <p className="mt-6 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-            The figures for all of these are in{' '}
-            <A href={gallery} project={project}>
-              the gallery
-            </A>
-            , and the scripts and the full report are{' '}
-            <A href={repo} project={project}>
-              on GitHub
+            These come from the first version of the project. Its scripts and its full report are
+            kept{' '}
+            <A href={firstVersion} project={project}>
+              on their own branch
             </A>
             .
           </p>
@@ -390,7 +420,35 @@ export default function TartuSmartBike() {
       </Suspense>
 
       <Suspense>
-        <Section title="What four days cannot say" index={7}>
+        <Section title="What the whole month added" index={7} id="whole-month">
+          <p className="mb-6 leading-relaxed text-neutral-600 dark:text-neutral-400">
+            The second version starts again from the full month and matches the GPS traces to the
+            streets. Some of what came out:
+          </p>
+          <dl className="space-y-5">
+            {wholeMonth.map((finding) => (
+              <div key={finding.name}>
+                <dt className="font-medium text-neutral-900 dark:text-neutral-100">
+                  {finding.name}
+                </dt>
+                <dd className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  {finding.text}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            The rest, with maps of the streets people chose, is on{' '}
+            <A href={gallery} project={project}>
+              the page of the project
+            </A>
+            .
+          </p>
+        </Section>
+      </Suspense>
+
+      <Suspense>
+        <Section title="What four days cannot say" index={8}>
           <ul className="space-y-2.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
             {limits.map((limit) => (
               <li key={limit} className="flex gap-3">
@@ -411,14 +469,14 @@ export default function TartuSmartBike() {
         </Section>
       </Suspense>
 
-      <section className="animate-enter mt-20" style={stagger(8)}>
+      <section className="animate-enter mt-20" style={stagger(9)}>
         <SectionTitle>More projects</SectionTitle>
         <div className="mt-5">
           <Neighbours previous={previous} next={next} />
         </div>
       </section>
 
-      <SiteFooter index={9} />
+      <SiteFooter index={10} />
     </main>
   );
 }

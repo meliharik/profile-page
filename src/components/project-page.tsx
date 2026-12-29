@@ -110,7 +110,7 @@ export const Stage = ({
  */
 export const Pictures = ({ title, pictures }: { title: string; pictures: Picture[] }) => {
   const framed = (picture: Picture, i: number, sizes: string) => (
-    <Window>
+    <Window dark={picture.dark}>
       <Image
         src={picture.src}
         width={picture.width}
