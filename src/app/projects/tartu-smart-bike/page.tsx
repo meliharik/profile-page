@@ -10,7 +10,7 @@ import {
   tripsByMinutes,
 } from '@/lib/data/tartu';
 import { allProjects } from '@/lib/data/projects';
-import { PERSON_ID, SITE_UPDATED, SITE_URL } from '@/lib/data/site';
+import { PERSON_ID, SITE_UPDATED_AT, SITE_URL } from '@/lib/data/site';
 import { pageMetadata } from '@/lib/metadata';
 import { A, Section, SectionTitle, SiteFooter, stagger } from '@/components/site';
 import { Neighbours } from '@/components/project-page';
@@ -56,7 +56,7 @@ const jsonLd = {
       url,
       mainEntityOfPage: url,
       inLanguage: 'en',
-      dateModified: SITE_UPDATED,
+      dateModified: SITE_UPDATED_AT,
       author: {
         '@type': 'Person',
         '@id': PERSON_ID,

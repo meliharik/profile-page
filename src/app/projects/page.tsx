@@ -10,7 +10,7 @@ import {
 } from '@/lib/data/projects';
 import { storeFacts, type StoreFacts } from '@/lib/data/store';
 import { contributions, mergedTotal } from '@/lib/data/contributions';
-import { PERSON_ID, SITE_UPDATED, SITE_URL, profiles } from '@/lib/data/site';
+import { PERSON_ID, SITE_UPDATED_AT, SITE_URL, profiles } from '@/lib/data/site';
 import { pageMetadata } from '@/lib/metadata';
 import { A, Section, SiteFooter, stagger } from '@/components/site';
 import { ContributionChips, ProjectTile } from '@/components/projects';
@@ -48,7 +48,7 @@ const jsonLd = {
   name: 'Projects - Melih Arık',
   description,
   inLanguage: 'en',
-  dateModified: SITE_UPDATED,
+  dateModified: SITE_UPDATED_AT,
   isPartOf: {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,

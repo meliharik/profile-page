@@ -11,7 +11,7 @@ import {
 import { educationData } from '@/lib/data/education';
 import { contributions, mergedTotal, mergedUrl } from '@/lib/data/contributions';
 import { presentationsData } from '@/lib/data/presentations';
-import { BLOG_URL, PERSON_ID, SITE_UPDATED, SITE_URL, profiles } from '@/lib/data/site';
+import { BLOG_URL, PERSON_ID, SITE_UPDATED_AT, SITE_URL, profiles } from '@/lib/data/site';
 import { A, Section, SiteFooter, stagger } from '@/components/site';
 import { ContributionChips, ProjectCard } from '@/components/projects';
 import { Portrait } from '@/components/Portrait';
@@ -109,7 +109,7 @@ const jsonLd = {
       name: 'Melih Arık - Software Engineer',
       inLanguage: 'en',
       isPartOf: { '@id': WEBSITE_ID },
-      dateModified: SITE_UPDATED,
+      dateModified: SITE_UPDATED_AT,
       mainEntity: { '@id': PERSON_ID },
     },
     {

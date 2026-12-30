@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { preconnect } from 'react-dom';
 import { details } from '@/lib/data/details';
 import { allProjects, pagePath, pageUrl, type Project } from '@/lib/data/projects';
-import { PERSON_ID, SITE_UPDATED, SITE_URL } from '@/lib/data/site';
+import { PERSON_ID, SITE_UPDATED_AT, SITE_URL } from '@/lib/data/site';
 import { storeFacts } from '@/lib/data/store';
 import { pageMetadata } from '@/lib/metadata';
 import { SectionTitle, SiteFooter, stagger } from '@/components/site';
@@ -78,7 +78,7 @@ const jsonLd = (project: Project) => {
         ...(project.icon ? { image: `${SITE_URL}${project.icon}` } : {}),
         ...(project.stack ? { keywords: project.stack.join(', ') } : {}),
         dateCreated: String(project.year),
-        dateModified: SITE_UPDATED,
+        dateModified: SITE_UPDATED_AT,
         inLanguage: 'en',
         author: person,
         creator: { '@id': PERSON_ID },
