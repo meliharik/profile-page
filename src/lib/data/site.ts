@@ -7,6 +7,10 @@ export const PERSON_ID = `${SITE_URL}/#person`;
 // sitemap and the structured data report it to search engines.
 export const SITE_UPDATED = '2026-12-29';
 
+// The same day with a time and a zone, for the structured data. Google's
+// profile page report does not accept a date on its own there.
+export const SITE_UPDATED_AT = `${SITE_UPDATED}T00:00:00+00:00`;
+
 export const profiles = {
   github: 'https://github.com/meliharik',
   linkedin: 'https://www.linkedin.com/in/melihify',
